@@ -98,7 +98,7 @@ async function saveEdit(id: number) {
           @click="emit('navigate', 'list')"
         >
           <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a1 1 0 100-2H4V5h12a1 1 0 100-2H4zm2 4a1 1 0 011-1h7a1 1 0 110 2H7a1 1 0 01-1-1zm0 4a1 1 0 011-1h7a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>所有 DDL</span>
         </div>
@@ -144,7 +144,7 @@ async function saveEdit(id: number) {
           @click="emit('navigate', 'notion')"
         >
           <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v6.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 10.586V4a1 1 0 011-1zm-6 12a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>导出到 Notion</span>
         </div>

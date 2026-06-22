@@ -2,7 +2,6 @@
 import { ref, onMounted, nextTick } from 'vue'
 import { useProject } from '../../composables/useProject'
 import type { DdlItem, CreateDdlPayload } from '../../types/ddl'
-import { PriorityMap } from '../../types/ddl'
 
 const props = defineProps<{
   item?: DdlItem | null
@@ -62,7 +61,7 @@ onMounted(async () => {
       title: props.item.title,
       description: props.item.description ?? '',
       ddl_time: formatted,
-      priority: props.item.priority,
+      priority: 0,
     }
   }
 
@@ -161,7 +160,7 @@ function handleSubmit() {
     return
   }
 
-  emit('submit', { ...form.value, description: undefined, ddl_time: d.toISOString() })
+  emit('submit', { ...form.value, description: undefined, ddl_time: d.toISOString(), priority: 0 })
 }
 
 defineExpose({
@@ -172,14 +171,6 @@ defineExpose({
   },
 })
 
-function getPriorityStyle(priority: number) {
-  const color = PriorityMap[priority]?.color || '#6B7280'
-  return {
-    background: color + '15',
-    color: color,
-    borderColor: color + '30',
-  }
-}
 </script>
 
 <template>
@@ -237,23 +228,6 @@ function getPriorityStyle(priority: number) {
           </button>
         </div>
         <div class="time-hint">支持：23:59（今天）| 24 17:50（本月）| 12-23 17:50（今年）| 2026-12-23 17:50</div>
-      </div>
-
-      <div class="form-group">
-        <label>优先级</label>
-        <div class="priority-selector">
-          <button
-            v-for="(info, key) in PriorityMap"
-            :key="key"
-            type="button"
-            class="priority-option"
-            :class="{ active: form.priority === Number(key) }"
-            :style="form.priority === Number(key) ? getPriorityStyle(Number(key)) : {}"
-            @click="form.priority = Number(key)"
-          >
-            {{ info.label }}
-          </button>
-        </div>
       </div>
     </div>
 
@@ -389,33 +363,6 @@ function getPriorityStyle(priority: number) {
 
 .form-row .form-group {
   flex: 1;
-}
-
-/* Priority selector */
-.priority-selector {
-  display: flex;
-  gap: 8px;
-}
-
-.priority-option {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fbf7f1;
-  color: var(--text-light);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.priority-option:hover {
-  border-color: var(--border-strong);
-}
-
-.priority-option.active {
-  border-width: 2px;
 }
 
 /* Actions */

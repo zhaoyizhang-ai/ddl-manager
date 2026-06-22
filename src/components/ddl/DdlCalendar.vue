@@ -2,10 +2,8 @@
 import { computed } from 'vue'
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/daygrid'
-import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import type { DdlItem } from '../../types/ddl'
-import { PriorityMap } from '../../types/ddl'
 
 const props = defineProps<{
   items: DdlItem[]
@@ -22,20 +20,20 @@ function getInitialDate(items: DdlItem[]): string {
 }
 
 const calendarOptions = computed(() => ({
-  plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+  plugins: [dayGridPlugin, interactionPlugin],
   initialView: 'dayGridMonth',
   initialDate: getInitialDate(props.items),
   headerToolbar: {
     left: 'prev,next today',
     center: 'title',
-    right: 'dayGridMonth,timeGridWeek,timeGridDay',
+    right: '',
   },
   locale: 'zh-cn',
   events: props.items.map(item => ({
     id: String(item.id),
     title: item.title,
     start: item.ddl_time,
-    color: item.status === 2 ? '#10B981' : PriorityMap[item.priority]?.color || '#3B82F6',
+    color: item.status === 2 ? '#7b8f7f' : '#b86c4b',
     extendedProps: { item },
   })),
   eventClick(info: any) {
@@ -63,7 +61,7 @@ const calendarOptions = computed(() => ({
 }
 
 :deep(.fc) {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --fc-border-color: rgba(76, 58, 44, 0.08);
   --fc-page-bg-color: #fffdfa;
 }
@@ -95,6 +93,9 @@ const calendarOptions = computed(() => ({
 }
 
 :deep(.fc-daygrid-event) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   padding: 1px 5px;
   border-radius: 6px;
   font-size: 10px;
@@ -107,6 +108,9 @@ const calendarOptions = computed(() => ({
 
 :deep(.fc-daygrid-event-harness) {
   margin-top: 1px;
+  width: 50%;
+  max-width: 50%;
+  min-width: 0;
 }
 
 :deep(.fc-event-title) {

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import type { Project } from '../../types/project'
 import type { DdlItem } from '../../types/ddl'
-import { PriorityMap, StatusMap } from '../../types/ddl'
+import { StatusMap } from '../../types/ddl'
 
 const props = defineProps<{
   items: DdlItem[]
@@ -39,10 +39,6 @@ function getCountdownClass(item: DdlItem): string {
   if (diff < 24 * 60 * 60 * 1000) return 'urgent'
   if (diff < 3 * 24 * 60 * 60 * 1000) return 'warning'
   return 'safe'
-}
-
-function getPriorityColor(priority: number): string {
-  return PriorityMap[priority]?.color || '#6B7280'
 }
 
 const courseGroups = computed(() => {
@@ -96,17 +92,11 @@ const courseGroups = computed(() => {
                 <span class="checkbox-custom"></span>
               </label>
             </div>
-
-            <div class="ddl-priority-line" :style="{ background: getPriorityColor(item.priority) }"></div>
-
             <div class="ddl-content">
               <div class="ddl-title" :class="{ completed: item.status === 2 }">
                 {{ item.title }}
               </div>
               <div class="ddl-meta">
-                <span class="tag priority-tag" :style="{ color: getPriorityColor(item.priority), background: getPriorityColor(item.priority) + '15' }">
-                  {{ PriorityMap[item.priority]?.label }}
-                </span>
                 <span class="tag status-tag" :style="{ color: StatusMap[item.status]?.color, background: StatusMap[item.status]?.color + '15' }">
                   {{ StatusMap[item.status]?.label }}
                 </span>
@@ -153,17 +143,11 @@ const courseGroups = computed(() => {
             <span class="checkbox-custom"></span>
           </label>
         </div>
-
-        <div class="ddl-priority-line" :style="{ background: getPriorityColor(item.priority) }"></div>
-
         <div class="ddl-content">
           <div class="ddl-title" :class="{ completed: item.status === 2 }">
             {{ item.title }}
           </div>
           <div class="ddl-meta">
-            <span class="tag priority-tag" :style="{ color: getPriorityColor(item.priority), background: getPriorityColor(item.priority) + '15' }">
-              {{ PriorityMap[item.priority]?.label }}
-            </span>
             <span class="tag status-tag" :style="{ color: StatusMap[item.status]?.color, background: StatusMap[item.status]?.color + '15' }">
               {{ StatusMap[item.status]?.label }}
             </span>
@@ -297,14 +281,6 @@ const courseGroups = computed(() => {
   border: solid white;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-}
-
-/* Priority line */
-.ddl-priority-line {
-  width: 4px;
-  height: 40px;
-  border-radius: 999px;
-  flex-shrink: 0;
 }
 
 /* Content */

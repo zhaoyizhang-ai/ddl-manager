@@ -46,7 +46,7 @@ async function handleImported() {
       @navigate="handleNavigate"
     />
     <DashboardView
-      v-if="currentView === 'list' || currentView === 'calendar'"
+      v-if="currentView === 'list' || currentView === 'calendar' || currentView === 'history'"
       :key="dashboardRefreshKey"
       :project-id="selectedProjectId"
       :view-mode="viewMode"
@@ -58,7 +58,7 @@ async function handleImported() {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --primary: #2b241f;
@@ -92,7 +92,7 @@ async function handleImported() {
 }
 
 body {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
