@@ -1,0 +1,383 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useProject } from '../../composables/useProject'
+import type { DdlItem, CreateDdlPayload } from '../../types/ddl'
+import { PriorityMap } from '../../types/ddl'
+
+const props = defineProps<{
+  item?: DdlItem | null
+  defaultProjectId?: number | null
+}>()
+
+const emit = defineEmits<{
+  submit: [payload: CreateDdlPayload]
+  cancel: []
+}>()
+
+const { projectList, fetchProjects } = useProject()
+
+const form = ref<CreateDdlPayload>({
+  project_id: props.defaultProjectId ?? 0,
+  title: '',
+  description: '',
+  ddl_time: '',
+  priority: 0,
+})
+
+const timePresets = [
+  { label: '今晚 23:59', value: () => getDateFor(23, 59) },
+  { label: '明晚 23:59', value: () => getDateFor(23, 59, 1) },
+  { label: '后天 23:59', value: () => getDateFor(23, 59, 2) },
+  { label: '下周一', value: () => getNextMonday() },
+]
+
+function getDateFor(hour: number, minute: number, addDays = 0): string {
+  const d = new Date()
+  d.setDate(d.getDate() + addDays)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+}
+
+function getNextMonday(): string {
+  const d = new Date()
+  const day = d.getDay()
+  const diff = day === 0 ? 1 : 8 - day
+  d.setDate(d.getDate() + diff)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} 23:59`
+}
+
+onMounted(async () => {
+  await fetchProjects()
+  if (projectList.value.length > 0 && !form.value.project_id) {
+    form.value.project_id = projectList.value[0].id
+  }
+  if (props.item) {
+    // 转换 ISO 时间为可读格式
+    const d = new Date(props.item.ddl_time)
+    const formatted = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+
+    form.value = {
+      project_id: props.item.project_id,
+      title: props.item.title,
+      description: props.item.description ?? '',
+      ddl_time: formatted,
+      priority: props.item.priority,
+    }
+  }
+})
+
+function applyPreset(preset: { value: () => string }) {
+  form.value.ddl_time = preset.value()
+}
+
+function handleSubmit() {
+  if (!form.value.title || !form.value.ddl_time || !form.value.project_id) return
+
+  // 解析用户输入的时间
+  let ddlTime = form.value.ddl_time.trim()
+
+  // 如果只有时间没有日期，假设是今天
+  if (/^\d{1,2}:\d{2}$/.test(ddlTime)) {
+    const d = new Date()
+    ddlTime = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${ddlTime}`
+  }
+
+  // 转换为 ISO 格式
+  const d = new Date(ddlTime.replace(' ', 'T'))
+  if (isNaN(d.getTime())) {
+    alert('时间格式不正确，请使用 YYYY-MM-DD HH:MM 格式')
+    return
+  }
+
+  emit('submit', { ...form.value, ddl_time: d.toISOString() })
+}
+
+function getPriorityStyle(priority: number) {
+  const color = PriorityMap[priority]?.color || '#6B7280'
+  return {
+    background: color + '15',
+    color: color,
+    borderColor: color + '30',
+  }
+}
+</script>
+
+<template>
+  <form class="ddl-form" @submit.prevent="handleSubmit">
+    <div class="form-header">
+      <h3>{{ item ? '✏️ 编辑 DDL' : '✨ 新建 DDL' }}</h3>
+      <button type="button" class="btn-close" @click="emit('cancel')">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="form-body">
+      <div class="form-group">
+        <label>所属项目</label>
+        <select v-model="form.project_id" required>
+          <option v-for="p in projectList" :key="p.id" :value="p.id">
+            {{ p.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>任务标题</label>
+        <input v-model="form.title" placeholder="输入任务标题..." required autofocus />
+      </div>
+
+      <div class="form-group">
+        <label>描述（可选）</label>
+        <textarea v-model="form.description" placeholder="添加详细描述..." rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>截止时间</label>
+        <input
+          v-model="form.ddl_time"
+          type="text"
+          placeholder="YYYY-MM-DD HH:MM 或 23:59"
+          required
+        />
+        <div class="time-presets">
+          <button
+            v-for="preset in timePresets"
+            :key="preset.label"
+            type="button"
+            class="preset-btn"
+            @click="applyPreset(preset)"
+          >
+            {{ preset.label }}
+          </button>
+        </div>
+        <div class="time-hint">支持格式：2026-06-25 23:59、6-25 23:59、23:59（今天）</div>
+      </div>
+
+      <div class="form-group">
+        <label>优先级</label>
+        <div class="priority-selector">
+          <button
+            v-for="(info, key) in PriorityMap"
+            :key="key"
+            type="button"
+            class="priority-option"
+            :class="{ active: form.priority === Number(key) }"
+            :style="form.priority === Number(key) ? getPriorityStyle(Number(key)) : {}"
+            @click="form.priority = Number(key)"
+          >
+            {{ info.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" @click="emit('cancel')">取消</button>
+      <button type="submit" class="btn-primary">
+        {{ item ? '保存修改' : '创建任务' }}
+      </button>
+    </div>
+  </form>
+</template>
+
+<style scoped>
+.ddl-form {
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  max-width: 520px;
+  width: 100%;
+  animation: scaleIn 0.2s ease;
+  overflow: hidden;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.btn-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-close:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-body {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.time-presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-light);
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.preset-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.time-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-lighter);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Priority selector */
+.priority-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.priority-option {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.priority-option:hover {
+  border-color: var(--text-lighter);
+}
+
+.priority-option.active {
+  border-width: 2px;
+}
+
+/* Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+}
+</style>
