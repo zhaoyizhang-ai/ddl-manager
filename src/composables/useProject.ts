@@ -2,10 +2,10 @@ import { invoke } from '@tauri-apps/api/core'
 import { ref } from 'vue'
 import type { Project } from '../types/project'
 
-export function useProject() {
-  const projectList = ref<Project[]>([])
-  const loading = ref(false)
+const projectList = ref<Project[]>([])
+const loading = ref(false)
 
+export function useProject() {
   async function fetchProjects() {
     loading.value = true
     try {
@@ -21,6 +21,7 @@ export function useProject() {
       color: color ?? null,
     })
     projectList.value.push(item)
+    projectList.value.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
     return item
   }
 

@@ -15,9 +15,16 @@ const emit = defineEmits<{
   eventClick: [item: DdlItem]
 }>()
 
+function getInitialDate(items: DdlItem[]): string {
+  const pending = items.filter(item => item.status !== 2).sort((a, b) => new Date(a.ddl_time).getTime() - new Date(b.ddl_time).getTime())
+  const base = pending[0] ?? items[0]
+  return base ? base.ddl_time : new Date().toISOString()
+}
+
 const calendarOptions = computed(() => ({
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
   initialView: 'dayGridMonth',
+  initialDate: getInitialDate(props.items),
   headerToolbar: {
     left: 'prev,next today',
     center: 'title',
@@ -47,33 +54,66 @@ const calendarOptions = computed(() => ({
 
 <style scoped>
 .calendar-container {
-  height: calc(100vh - 100px);
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: calc(100vh - 112px);
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 8px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  overflow: hidden;
 }
 
 :deep(.fc) {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fc-border-color: rgba(17, 17, 17, 0.08);
+  --fc-page-bg-color: #FFFFFF;
 }
 
 :deep(.fc-toolbar-title) {
   font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
 }
 
 :deep(.fc-button-primary) {
-  background: #3B82F6 !important;
-  border-color: #3B82F6 !important;
+  background: #111111 !important;
+  border-color: #111111 !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
 }
 
 :deep(.fc-button-primary:hover) {
-  background: #2563EB !important;
+  background: #292524 !important;
+  border-color: #292524 !important;
+}
+
+:deep(.fc-button-primary.fc-button-active) {
+  background: #2A2A2A !important;
+  border-color: #2A2A2A !important;
 }
 
 :deep(.fc-daygrid-event) {
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: 10px;
+  border: none;
+}
+
+:deep(.fc-daygrid-day-events) {
+  min-height: 0 !important;
+}
+
+:deep(.fc-daygrid-event-harness) {
+  margin-top: 1px;
+}
+
+:deep(.fc-event-title) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:deep(.fc-day-today) {
+  background: rgba(17, 17, 17, 0.03) !important;
 }
 </style>

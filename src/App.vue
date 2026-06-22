@@ -4,10 +4,13 @@ import AppSidebar from './components/layout/AppSidebar.vue'
 import DashboardView from './pages/DashboardView.vue'
 import ImportView from './pages/ImportView.vue'
 import NotionView from './pages/NotionView.vue'
+import { useProject } from './composables/useProject'
 
 const selectedProjectId = ref<number | null>(null)
-const currentView = ref<'list' | 'calendar' | 'import' | 'notion'>('list')
-const viewMode = ref<'list' | 'calendar'>('list')
+const currentView = ref<'list' | 'calendar' | 'history' | 'import' | 'notion'>('list')
+const viewMode = ref<'list' | 'calendar' | 'history'>('list')
+const dashboardRefreshKey = ref(0)
+const { fetchProjects } = useProject()
 
 function handleSelectProject(id: number | null) {
   selectedProjectId.value = id
@@ -15,13 +18,22 @@ function handleSelectProject(id: number | null) {
   viewMode.value = 'list'
 }
 
-function handleNavigate(view: 'list' | 'calendar' | 'import' | 'notion') {
-  if (view === 'list' || view === 'calendar') {
+function handleNavigate(view: 'list' | 'calendar' | 'history' | 'import' | 'notion') {
+  if (view === 'list' || view === 'calendar' || view === 'history') {
+    selectedProjectId.value = null
     viewMode.value = view
     currentView.value = view
   } else {
     currentView.value = view
   }
+}
+
+async function handleImported() {
+  await fetchProjects()
+  selectedProjectId.value = null
+  viewMode.value = 'list'
+  currentView.value = 'list'
+  dashboardRefreshKey.value += 1
 }
 </script>
 
@@ -29,43 +41,45 @@ function handleNavigate(view: 'list' | 'calendar' | 'import' | 'notion') {
   <div class="app">
     <AppSidebar
       :current-view="currentView"
+      :selected-project-id="selectedProjectId"
       @select-project="handleSelectProject"
       @navigate="handleNavigate"
     />
     <DashboardView
       v-if="currentView === 'list' || currentView === 'calendar'"
+      :key="dashboardRefreshKey"
       :project-id="selectedProjectId"
       :view-mode="viewMode"
       @update:view-mode="viewMode = $event"
     />
-    <ImportView v-else-if="currentView === 'import'" @imported="handleNavigate('list')" />
+    <ImportView v-else-if="currentView === 'import'" @imported="handleImported" />
     <NotionView v-else-if="currentView === 'notion'" :project-id="selectedProjectId" />
   </div>
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --accent: #f59e0b;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --bg: #f8fafc;
-  --bg-dark: #0f172a;
-  --bg-card: #ffffff;
-  --text: #1e293b;
-  --text-light: #64748b;
-  --text-lighter: #94a3b8;
-  --border: #e2e8f0;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --primary: #111111;
+  --primary-light: #2A2A2A;
+  --primary-dark: #000000;
+  --accent: #6B7280;
+  --success: #0F766E;
+  --warning: #B45309;
+  --danger: #B42318;
+  --bg: #F7F5F0;
+  --bg-dark: #111111;
+  --bg-card: #FFFFFF;
+  --text: #111111;
+  --text-light: #5F6368;
+  --text-lighter: #8A8F98;
+  --border: rgba(17, 17, 17, 0.08);
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-lg: 0 10px 30px rgba(17, 17, 17, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -80,6 +94,7 @@ body {
   color: var(--text);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .app {
@@ -97,27 +112,27 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--text-lighter);
+  background: #D6D3D1;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-light);
+  background: #A8A29E;
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideIn {
-  from { opacity: 0; transform: translateX(-20px); }
+  from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.985); }
   to { opacity: 1; transform: scale(1); }
 }
 

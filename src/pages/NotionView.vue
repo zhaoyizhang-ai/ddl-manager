@@ -154,27 +154,27 @@ async function syncToNotion() {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: #FAFAF8;
   overflow-y: auto;
   animation: fadeIn 0.3s ease;
 }
 
 .notion-header {
   padding: 28px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+  border-bottom: 1px solid #E7E5E4;
 }
 
 .notion-header h1 {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  color: #1C1917;
   margin-bottom: 4px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: var(--text-light);
+  color: #78716C;
 }
 
 .notion-content {
@@ -186,9 +186,9 @@ async function syncToNotion() {
 }
 
 .notion-card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E7E5E4;
   overflow: hidden;
 }
 
@@ -197,24 +197,24 @@ async function syncToNotion() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
-  border-bottom: 1px solid var(--border);
+  background: #FAFAF8;
+  border-bottom: 1px solid #E7E5E4;
 }
 
 .card-icon {
-  font-size: 32px;
+  font-size: 28px;
 }
 
 .card-header h3 {
   font-size: 16px;
   font-weight: 600;
-  color: var(--text);
+  color: #1C1917;
   margin-bottom: 2px;
 }
 
 .card-header p {
   font-size: 13px;
-  color: var(--text-light);
+  color: #78716C;
 }
 
 .card-body {
@@ -229,35 +229,35 @@ async function syncToNotion() {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-light);
+  color: #78716C;
   margin-bottom: 8px;
 }
 
 .form-group input {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid #E7E5E4;
+  border-radius: 8px;
   font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
+  color: #1C1917;
+  background: #FAFAF8;
   transition: var(--transition);
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: #D97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.1);
 }
 
 .form-hint {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--text-lighter);
+  color: #A8A29E;
 }
 
 .form-hint a {
-  color: var(--primary);
+  color: #D97706;
   text-decoration: none;
 }
 
@@ -268,30 +268,28 @@ async function syncToNotion() {
 .btn-primary {
   width: 100%;
   padding: 12px 24px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  background: #1C1917;
+  color: #FAFAF8;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+  background: #292524;
 }
 
 .btn-primary:disabled {
-  opacity: 0.7;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .result-card {
   padding: 16px 20px;
-  border-radius: var(--radius);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -299,28 +297,28 @@ async function syncToNotion() {
 }
 
 .result-card.success {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--success);
-  border: 1px solid var(--success);
+  background: #F0FDF4;
+  color: #16A34A;
+  border: 1px solid #BBF7D0;
 }
 
 .result-card.error {
-  background: rgba(239, 68, 68, 0.1);
-  color: var(--danger);
-  border: 1px solid var(--danger);
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
 }
 
 .info-card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E7E5E4;
   padding: 24px;
 }
 
 .info-card h3 {
   font-size: 15px;
   font-weight: 600;
-  color: var(--text);
+  color: #1C1917;
   margin-bottom: 12px;
 }
 
@@ -334,7 +332,7 @@ async function syncToNotion() {
   padding-left: 20px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: var(--text-light);
+  color: #78716C;
   line-height: 1.5;
 }
 
@@ -342,6 +340,6 @@ async function syncToNotion() {
   content: '•';
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: #D97706;
 }
 </style>

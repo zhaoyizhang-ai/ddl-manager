@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, computed, watch, onBeforeUnmount } from 'vue'
 import { useDdl } from '../composables/useDdl'
 import { useProject } from '../composables/useProject'
 import DdlList from '../components/ddl/DdlList.vue'
@@ -9,11 +9,11 @@ import type { DdlItem, CreateDdlPayload } from '../types/ddl'
 
 const props = defineProps<{
   projectId: number | null
-  viewMode: 'list' | 'calendar'
+  viewMode: 'list' | 'calendar' | 'history'
 }>()
 
 const emit = defineEmits<{
-  'update:viewMode': [mode: 'list' | 'calendar']
+  'update:viewMode': [mode: 'list' | 'calendar' | 'history']
 }>()
 
 const { ddlList, fetchDdlList, createDdl, updateDdl, deleteDdl, toggleStatus } = useDdl()
@@ -21,11 +21,9 @@ const { projectList, fetchProjects } = useProject()
 
 const showForm = ref(false)
 const editingItem = ref<DdlItem | null>(null)
-
-const currentProject = computed(() => {
-  if (!props.projectId) return null
-  return projectList.value.find(p => p.id === props.projectId)
-})
+const deletingItem = ref<DdlItem | null>(null)
+const currentHistory = computed(() => ddlList.value.filter(d => d.status === 2))
+const activeItems = computed(() => ddlList.value.filter(d => d.status !== 2))
 
 const stats = computed(() => {
   const now = new Date()
@@ -45,6 +43,11 @@ const stats = computed(() => {
 onMounted(async () => {
   await fetchProjects()
   await loadData()
+  window.addEventListener('keydown', handleGlobalShortcut)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleGlobalShortcut)
 })
 
 watch(() => props.projectId, () => {
@@ -52,7 +55,7 @@ watch(() => props.projectId, () => {
 })
 
 async function loadData() {
-  await fetchDdlList(props.projectId ?? undefined)
+  await fetchDdlList()
 }
 
 async function handleSubmit(payload: CreateDdlPayload) {
@@ -70,8 +73,19 @@ function handleEdit(item: DdlItem) {
   showForm.value = true
 }
 
-async function handleDelete(id: number) {
-  await deleteDdl(id)
+function openCreateForm() {
+  editingItem.value = null
+  showForm.value = true
+}
+
+function requestDelete(item: DdlItem) {
+  deletingItem.value = item
+}
+
+async function confirmDelete() {
+  if (!deletingItem.value) return
+  await deleteDdl(deletingItem.value.id)
+  deletingItem.value = null
 }
 
 async function handleToggle(id: number) {
@@ -82,6 +96,30 @@ function handleCalendarClick(item: DdlItem) {
   editingItem.value = item
   showForm.value = true
 }
+
+function handleHistoryEdit(item: DdlItem) {
+  handleEdit(item)
+}
+
+function handleGlobalShortcut(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const isTyping = target?.matches('input, textarea, select, [contenteditable="true"]')
+  if (event.key === 'Escape') {
+    if (deletingItem.value) {
+      deletingItem.value = null
+      return
+    }
+    if (showForm.value) {
+      showForm.value = false
+      editingItem.value = null
+      return
+    }
+  }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'n' && !isTyping) {
+    event.preventDefault()
+    openCreateForm()
+  }
+}
 </script>
 
 <template>
@@ -89,7 +127,7 @@ function handleCalendarClick(item: DdlItem) {
     <header class="dashboard-header">
       <div class="header-left">
         <div class="title-group">
-          <h1>{{ currentProject ? currentProject.name : '所有 DDL' }}</h1>
+          <h1>所有 DDL</h1>
           <span class="subtitle">{{ stats.total }} 个任务</span>
         </div>
       </div>
@@ -114,7 +152,7 @@ function handleCalendarClick(item: DdlItem) {
             </svg>
           </button>
         </div>
-        <button class="btn-primary" @click="showForm = true; editingItem = null">
+        <button class="btn-primary" @click="openCreateForm" title="Command + N">
           <svg viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/>
           </svg>
@@ -136,20 +174,34 @@ function handleCalendarClick(item: DdlItem) {
         <span class="stat-value">{{ stats.completed }}</span>
         <span class="stat-label">已完成</span>
       </div>
+      <button class="history-pill" @click="emit('update:viewMode', 'history')">
+        历史任务 {{ stats.completed }}
+      </button>
     </div>
 
     <main class="dashboard-content">
       <DdlList
         v-if="viewMode === 'list'"
-        :items="ddlList"
+        :grouped="projectId == null"
+        :items="activeItems"
+        :projects="projectList"
         @toggle="handleToggle"
-        @delete="handleDelete"
+        @delete="requestDelete"
         @edit="handleEdit"
       />
       <DdlCalendar
-        v-else
-        :items="ddlList"
+        v-else-if="viewMode === 'calendar'"
+        :items="activeItems"
         @event-click="handleCalendarClick"
+      />
+      <DdlList
+        v-else
+        :grouped="projectId == null"
+        :items="currentHistory"
+        :projects="projectList"
+        @toggle="handleToggle"
+        @delete="requestDelete"
+        @edit="handleHistoryEdit"
       />
     </main>
 
@@ -163,6 +215,19 @@ function handleCalendarClick(item: DdlItem) {
         />
       </div>
     </Transition>
+
+    <Transition name="modal">
+      <div v-if="deletingItem" class="modal-overlay" @click.self="deletingItem = null">
+        <div class="confirm-dialog">
+          <h3>删除任务</h3>
+          <p>确定删除「{{ deletingItem.title }}」吗？这个操作不能撤销。</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-secondary" @click="deletingItem = null">取消</button>
+            <button type="button" class="btn-danger" @click="confirmDelete">删除</button>
+          </div>
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -171,7 +236,7 @@ function handleCalendarClick(item: DdlItem) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: #FAFAF8;
   overflow: hidden;
   animation: fadeIn 0.3s ease;
 }
@@ -181,20 +246,20 @@ function handleCalendarClick(item: DdlItem) {
   justify-content: space-between;
   align-items: center;
   padding: 20px 28px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+  border-bottom: 1px solid #E7E5E4;
 }
 
 .title-group h1 {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.5px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1C1917;
+  letter-spacing: -0.3px;
 }
 
 .subtitle {
   font-size: 13px;
-  color: var(--text-light);
+  color: #78716C;
   margin-top: 2px;
   display: block;
 }
@@ -207,8 +272,8 @@ function handleCalendarClick(item: DdlItem) {
 
 .view-toggle {
   display: flex;
-  background: var(--bg);
-  border-radius: 10px;
+  background: #F5F5F4;
+  border-radius: 8px;
   padding: 3px;
   gap: 2px;
 }
@@ -217,9 +282,9 @@ function handleCalendarClick(item: DdlItem) {
   padding: 8px 12px;
   border: none;
   background: transparent;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  color: var(--text-light);
+  color: #78716C;
   transition: var(--transition);
   display: flex;
   align-items: center;
@@ -232,14 +297,14 @@ function handleCalendarClick(item: DdlItem) {
 }
 
 .view-toggle button:hover {
-  color: var(--text);
-  background: rgba(0, 0, 0, 0.05);
+  color: #1C1917;
+  background: #E7E5E4;
 }
 
 .view-toggle button.active {
-  background: var(--bg-card);
-  color: var(--primary);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: #FFFFFF;
+  color: #1C1917;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .btn-primary {
@@ -247,15 +312,14 @@ function handleCalendarClick(item: DdlItem) {
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  background: #1C1917;
+  color: #FAFAF8;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
   transition: var(--transition);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
 }
 
 .btn-primary svg {
@@ -264,20 +328,19 @@ function handleCalendarClick(item: DdlItem) {
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+  background: #292524;
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  background: #44403C;
 }
 
 .stats-bar {
   display: flex;
   gap: 16px;
   padding: 16px 28px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+  border-bottom: 1px solid #E7E5E4;
 }
 
 .stat-item {
@@ -285,44 +348,48 @@ function handleCalendarClick(item: DdlItem) {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: var(--bg);
-  border-radius: 10px;
+  background: #FAFAF8;
+  border-radius: 8px;
   min-width: 100px;
+  border: 1px solid #E7E5E4;
 }
 
 .stat-item.warning {
-  background: rgba(245, 158, 11, 0.1);
+  background: #FFFBEB;
+  border-color: #FDE68A;
 }
 
 .stat-item.warning .stat-value {
-  color: var(--warning);
+  color: #D97706;
 }
 
 .stat-item.danger {
-  background: rgba(239, 68, 68, 0.1);
+  background: #FEF2F2;
+  border-color: #FECACA;
 }
 
 .stat-item.danger .stat-value {
-  color: var(--danger);
+  color: #DC2626;
 }
 
 .stat-item.success {
-  background: rgba(16, 185, 129, 0.1);
+  background: #F0FDF4;
+  border-color: #BBF7D0;
 }
 
 .stat-item.success .stat-value {
-  color: var(--success);
+  color: #16A34A;
 }
 
 .stat-value {
   font-size: 20px;
   font-weight: 700;
-  color: var(--text);
+  color: #1C1917;
 }
 
 .stat-label {
   font-size: 12px;
-  color: var(--text-light);
+  color: #78716C;
 }
 
 .dashboard-content {
@@ -331,18 +398,91 @@ function handleCalendarClick(item: DdlItem) {
   overflow-y: auto;
 }
 
+.history-pill {
+  margin-left: auto;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: #FFFFFF;
+  color: #111111;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.history-pill:hover {
+  background: #F5F3EE;
+}
+
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(28, 25, 23, 0.4);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
+}
+
+.confirm-dialog {
+  width: min(420px, calc(100vw - 40px));
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  padding: 24px;
+}
+
+.confirm-dialog h3 {
+  font-size: 18px;
+  color: #1C1917;
+  margin-bottom: 8px;
+}
+
+.confirm-dialog p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #78716C;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-secondary,
+.btn-danger {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  color: #1C1917;
+}
+
+.btn-secondary:hover {
+  background: #F5F5F4;
+}
+
+.btn-danger {
+  border: none;
+  color: white;
+  background: #DC2626;
+}
+
+.btn-danger:hover {
+  background: #B91C1C;
 }
 
 .modal-enter-active,
