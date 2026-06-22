@@ -3,12 +3,12 @@ import { ref, onMounted } from 'vue'
 import { useProject } from '../../composables/useProject'
 
 const props = defineProps<{
-  currentView: 'dashboard' | 'import'
+  currentView: 'list' | 'calendar' | 'import' | 'notion'
 }>()
 
 const emit = defineEmits<{
   selectProject: [projectId: number | null]
-  navigate: [view: 'dashboard' | 'import']
+  navigate: [view: 'list' | 'calendar' | 'import' | 'notion']
 }>()
 
 const { projectList, fetchProjects, createProject, deleteProject } = useProject()
@@ -28,7 +28,7 @@ onMounted(() => {
 function selectProject(id: number | null) {
   selectedProjectId.value = id
   emit('selectProject', id)
-  emit('navigate', 'dashboard')
+  emit('navigate', 'list')
 }
 
 async function handleAddProject() {
@@ -60,14 +60,27 @@ async function handleDeleteProject(id: number) {
       <div class="nav-group">
         <div
           class="nav-item"
-          :class="{ active: currentView === 'dashboard' && selectedProjectId === null }"
-          @click="selectProject(null)"
+          :class="{ active: currentView === 'list' }"
+          @click="emit('navigate', 'list')"
         >
           <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>所有 DDL</span>
         </div>
+
+        <div
+          class="nav-item"
+          :class="{ active: currentView === 'calendar' }"
+          @click="emit('navigate', 'calendar')"
+        >
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+          </svg>
+          <span>日历</span>
+        </div>
+
+        <div class="nav-divider"></div>
 
         <div
           class="nav-item"
@@ -78,6 +91,17 @@ async function handleDeleteProject(id: number) {
             <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
           </svg>
           <span>教学网导入</span>
+        </div>
+
+        <div
+          class="nav-item"
+          :class="{ active: currentView === 'notion' }"
+          @click="emit('navigate', 'notion')"
+        >
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+          </svg>
+          <span>导出到 Notion</span>
         </div>
       </div>
 
@@ -111,7 +135,7 @@ async function handleDeleteProject(id: number) {
           v-for="(project, index) in projectList"
           :key="project.id"
           class="nav-item project-item"
-          :class="{ active: currentView === 'dashboard' && selectedProjectId === project.id }"
+          :class="{ active: currentView === 'list' && selectedProjectId === project.id }"
           :style="{ animationDelay: `${index * 50}ms` }"
           @click="selectProject(project.id)"
         >
@@ -179,6 +203,12 @@ async function handleDeleteProject(id: number) {
 
 .nav-group {
   margin-bottom: 24px;
+}
+
+.nav-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 8px 12px;
 }
 
 .nav-group-header {

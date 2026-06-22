@@ -3,17 +3,25 @@ import { ref } from 'vue'
 import AppSidebar from './components/layout/AppSidebar.vue'
 import DashboardView from './pages/DashboardView.vue'
 import ImportView from './pages/ImportView.vue'
+import NotionView from './pages/NotionView.vue'
 
 const selectedProjectId = ref<number | null>(null)
-const currentView = ref<'dashboard' | 'import'>('dashboard')
+const currentView = ref<'list' | 'calendar' | 'import' | 'notion'>('list')
+const viewMode = ref<'list' | 'calendar'>('list')
 
 function handleSelectProject(id: number | null) {
   selectedProjectId.value = id
-  currentView.value = 'dashboard'
+  currentView.value = 'list'
+  viewMode.value = 'list'
 }
 
-function handleNavigate(view: 'dashboard' | 'import') {
-  currentView.value = view
+function handleNavigate(view: 'list' | 'calendar' | 'import' | 'notion') {
+  if (view === 'list' || view === 'calendar') {
+    viewMode.value = view
+    currentView.value = view
+  } else {
+    currentView.value = view
+  }
 }
 </script>
 
@@ -24,8 +32,14 @@ function handleNavigate(view: 'dashboard' | 'import') {
       @select-project="handleSelectProject"
       @navigate="handleNavigate"
     />
-    <DashboardView v-if="currentView === 'dashboard'" :project-id="selectedProjectId" />
-    <ImportView v-else @imported="handleNavigate('dashboard')" />
+    <DashboardView
+      v-if="currentView === 'list' || currentView === 'calendar'"
+      :project-id="selectedProjectId"
+      :view-mode="viewMode"
+      @update:view-mode="viewMode = $event"
+    />
+    <ImportView v-else-if="currentView === 'import'" @imported="handleNavigate('list')" />
+    <NotionView v-else-if="currentView === 'notion'" :project-id="selectedProjectId" />
   </div>
 </template>
 

@@ -69,22 +69,66 @@ function applyPreset(preset: { value: () => string }) {
   form.value.ddl_time = preset.value()
 }
 
+function parseFlexibleTime(input: string): Date | null {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = now.getMonth()
+  const date = now.getDate()
+
+  const s = input.trim()
+
+  // 1. 只有时间: "23:59" "17:30"
+  let m = s.match(/^(\d{1,2}):(\d{2})$/)
+  if (m) {
+    return new Date(year, month, date, parseInt(m[1]), parseInt(m[2]))
+  }
+
+  // 2. 日 + 时间: "24 17:50" "5 23:59"
+  m = s.match(/^(\d{1,2})\s+(\d{1,2}):(\d{2})$/)
+  if (m) {
+    const day = parseInt(m[1])
+    // 如果日小于当前日，推断为下个月
+    const targetMonth = day < date ? month + 1 : month
+    return new Date(year, targetMonth, day, parseInt(m[2]), parseInt(m[3]))
+  }
+
+  // 3. 月-日 + 时间: "12-23 17:50" "6-5 23:59"
+  m = s.match(/^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/)
+  if (m) {
+    return new Date(year, parseInt(m[1]) - 1, parseInt(m[2]), parseInt(m[3]), parseInt(m[4]))
+  }
+
+  // 4. 年-月-日 + 时间: "2026-12-23 17:50"
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/)
+  if (m) {
+    return new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]), parseInt(m[4]), parseInt(m[5]))
+  }
+
+  // 5. 只有月-日（无时间，默认23:59）: "12-23" "6-5"
+  m = s.match(/^(\d{1,2})-(\d{1,2})$/)
+  if (m) {
+    return new Date(year, parseInt(m[1]) - 1, parseInt(m[2]), 23, 59)
+  }
+
+  // 6. 只有日（无时间，默认23:59）: "24" "5"
+  m = s.match(/^(\d{1,2})$/)
+  if (m) {
+    const day = parseInt(m[1])
+    const targetMonth = day < date ? month + 1 : month
+    return new Date(year, targetMonth, day, 23, 59)
+  }
+
+  // 7. 尝试标准格式
+  const d = new Date(s.replace(' ', 'T'))
+  return isNaN(d.getTime()) ? null : d
+}
+
 function handleSubmit() {
   if (!form.value.title || !form.value.ddl_time || !form.value.project_id) return
 
-  // 解析用户输入的时间
-  let ddlTime = form.value.ddl_time.trim()
-
-  // 如果只有时间没有日期，假设是今天
-  if (/^\d{1,2}:\d{2}$/.test(ddlTime)) {
-    const d = new Date()
-    ddlTime = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${ddlTime}`
-  }
-
-  // 转换为 ISO 格式
-  const d = new Date(ddlTime.replace(' ', 'T'))
-  if (isNaN(d.getTime())) {
-    alert('时间格式不正确，请使用 YYYY-MM-DD HH:MM 格式')
+  const d = parseFlexibleTime(form.value.ddl_time)
+  if (!d) {
+    alert('时间格式不正确\n\n支持格式：\n• 23:59（今天）\n• 24 17:50（本月24日）\n• 12-23 17:50（今年12月）\n• 2026-12-23 17:50（完整日期）')
     return
   }
 
@@ -151,7 +195,7 @@ function getPriorityStyle(priority: number) {
             {{ preset.label }}
           </button>
         </div>
-        <div class="time-hint">支持格式：2026-06-25 23:59、6-25 23:59、23:59（今天）</div>
+        <div class="time-hint">支持：23:59（今天）| 24 17:50（本月）| 12-23 17:50（今年）| 2026-12-23 17:50</div>
       </div>
 
       <div class="form-group">

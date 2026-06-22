@@ -9,12 +9,16 @@ import type { DdlItem, CreateDdlPayload } from '../types/ddl'
 
 const props = defineProps<{
   projectId: number | null
+  viewMode: 'list' | 'calendar'
+}>()
+
+const emit = defineEmits<{
+  'update:viewMode': [mode: 'list' | 'calendar']
 }>()
 
 const { ddlList, fetchDdlList, createDdl, updateDdl, deleteDdl, toggleStatus } = useDdl()
 const { projectList, fetchProjects } = useProject()
 
-const viewMode = ref<'list' | 'calendar'>('list')
 const showForm = ref(false)
 const editingItem = ref<DdlItem | null>(null)
 
@@ -93,7 +97,7 @@ function handleCalendarClick(item: DdlItem) {
         <div class="view-toggle">
           <button
             :class="{ active: viewMode === 'list' }"
-            @click="viewMode = 'list'"
+            @click="emit('update:viewMode', 'list')"
             title="列表视图"
           >
             <svg viewBox="0 0 20 20" fill="currentColor">
@@ -102,7 +106,7 @@ function handleCalendarClick(item: DdlItem) {
           </button>
           <button
             :class="{ active: viewMode === 'calendar' }"
-            @click="viewMode = 'calendar'"
+            @click="emit('update:viewMode', 'calendar')"
             title="日历视图"
           >
             <svg viewBox="0 0 20 20" fill="currentColor">
