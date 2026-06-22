@@ -184,31 +184,29 @@ function handleDone() {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #F7F5F0;
+  background: transparent;
   overflow-y: auto;
   animation: fadeIn 0.25s ease;
 }
 
 .import-header {
-  padding: 28px;
-  background: #FFFFFF;
-  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 28px 32px 18px;
 }
 
 .import-header h1 {
-  font-size: 20px;
-  font-weight: 600;
-  color: #111111;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #5F6368;
+  color: var(--text-light);
 }
 
 .import-content {
-  padding: 28px;
+  padding: 4px 32px 28px;
   max-width: 640px;
   display: flex;
   flex-direction: column;
@@ -216,9 +214,9 @@ function handleDone() {
 }
 
 .import-card {
-  background: #FFFFFF;
-  border-radius: 14px;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: #fffdfa;
+  border-radius: 16px;
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -227,8 +225,8 @@ function handleDone() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: #FBFAF7;
-  border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+  background: #fbf7f1;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-icon {
@@ -238,13 +236,13 @@ function handleDone() {
 .card-header h3 {
   font-size: 15px;
   font-weight: 600;
-  color: #111111;
+  color: var(--primary);
   margin-bottom: 2px;
 }
 
 .card-header p {
   font-size: 13px;
-  color: #5F6368;
+  color: var(--text-light);
 }
 
 .import-form {
@@ -259,7 +257,7 @@ function handleDone() {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: #5F6368;
+  color: var(--text-light);
   margin-bottom: 8px;
 }
 
@@ -267,11 +265,11 @@ function handleDone() {
 .form-group select {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid rgba(17, 17, 17, 0.10);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   font-size: 14px;
-  color: #111111;
-  background: #FBFAF7;
+  color: var(--primary);
+  background: #fbf7f1;
   transition: var(--transition);
   box-sizing: border-box;
 }
@@ -279,8 +277,9 @@ function handleDone() {
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: rgba(17, 17, 17, 0.24);
-  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.04);
+  border-color: rgba(188, 106, 70, 0.24);
+  box-shadow: none;
+  background: #f1e7dc;
 }
 
 .options-group {
@@ -296,13 +295,13 @@ function handleDone() {
   gap: 8px;
   cursor: pointer;
   font-size: 13px;
-  color: #111111;
+  color: var(--primary);
 }
 
 .checkbox-label input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: #111111;
+  accent-color: var(--primary);
   cursor: pointer;
 }
 
@@ -313,7 +312,7 @@ function handleDone() {
 .btn-import {
   width: 100%;
   padding: 12px 24px;
-  background: #111111;
+  background: var(--primary);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -328,7 +327,7 @@ function handleDone() {
 }
 
 .btn-import:hover:not(:disabled) {
-  background: #232323;
+  background: var(--primary-light);
 }
 
 .btn-import:disabled {
@@ -351,21 +350,21 @@ function handleDone() {
 
 /* Result */
 .result-card {
-  background: #FFFFFF;
-  border-radius: 14px;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: #fffdfa;
+  border-radius: 16px;
+  border: 1px solid var(--border);
   padding: 24px;
   animation: fadeIn 0.3s ease;
 }
 
 .result-card.success {
-  border-color: #BBF7D0;
-  background: #F0FDF4;
+  border-color: #cfe1d2;
+  background: #f3f7f3;
 }
 
 .result-card.error {
-  border-color: #FECACA;
-  background: #FEF2F2;
+  border-color: #ebd0ca;
+  background: #fbefed;
 }
 
 .result-header {
@@ -382,26 +381,26 @@ function handleDone() {
 .result-header h3 {
   font-size: 18px;
   font-weight: 600;
-  color: #111111;
+  color: var(--primary);
 }
 
 .result-message {
   font-size: 14px;
-  color: #5F6368;
+  color: var(--text-light);
   margin-bottom: 16px;
 }
 
 .result-list h4 {
   font-size: 14px;
   font-weight: 600;
-  color: #111111;
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
 .result-items {
   max-height: 300px;
   overflow-y: auto;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  border: 1px solid var(--border);
   border-radius: 10px;
 }
 
@@ -410,7 +409,7 @@ function handleDone() {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+  border-bottom: 1px solid rgba(76, 58, 44, 0.08);
   font-size: 13px;
 }
 
@@ -419,18 +418,18 @@ function handleDone() {
 }
 
 .item-course {
-  color: #111111;
+  color: var(--primary);
   font-weight: 500;
   min-width: 100px;
 }
 
 .item-title {
   flex: 1;
-  color: #111111;
+  color: var(--primary);
 }
 
 .item-deadline {
-  color: #5F6368;
+  color: var(--text-light);
   font-size: 12px;
 }
 
@@ -454,7 +453,7 @@ function handleDone() {
 .btn-done {
   margin-top: 16px;
   padding: 10px 24px;
-  background: #111111;
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 10px;
@@ -465,21 +464,21 @@ function handleDone() {
 }
 
 .btn-done:hover {
-  background: #232323;
+  background: var(--primary-light);
 }
 
 /* Info card */
 .info-card {
-  background: #FFFFFF;
-  border-radius: 14px;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: #fffdfa;
+  border-radius: 16px;
+  border: 1px solid var(--border);
   padding: 24px;
 }
 
 .info-card h3 {
   font-size: 15px;
   font-weight: 600;
-  color: #111111;
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
@@ -493,7 +492,7 @@ function handleDone() {
   padding-left: 20px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: #5F6368;
+  color: var(--text-light);
   line-height: 1.5;
 }
 
@@ -501,6 +500,6 @@ function handleDone() {
   content: '•';
   position: absolute;
   left: 0;
-  color: #111111;
+  color: var(--primary);
 }
 </style>

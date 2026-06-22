@@ -58,27 +58,30 @@ async function handleImported() {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --primary: #111111;
-  --primary-light: #2A2A2A;
-  --primary-dark: #000000;
-  --accent: #6B7280;
-  --success: #0F766E;
-  --warning: #B45309;
-  --danger: #B42318;
-  --bg: #F7F5F0;
-  --bg-dark: #111111;
-  --bg-card: #FFFFFF;
-  --text: #111111;
-  --text-light: #5F6368;
-  --text-lighter: #8A8F98;
-  --border: rgba(17, 17, 17, 0.08);
-  --shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
-  --shadow-lg: 0 10px 30px rgba(17, 17, 17, 0.08);
-  --radius: 14px;
-  --radius-sm: 10px;
+  --primary: #2b241f;
+  --primary-light: #40342d;
+  --primary-dark: #1d1713;
+  --accent: #bc6a46;
+  --accent-soft: #f4e6da;
+  --success: #5b7c60;
+  --warning: #b16b39;
+  --danger: #b75950;
+  --bg: #f6f1e8;
+  --bg-panel: #fbf6ef;
+  --bg-card: #fffdfa;
+  --text: #2b241f;
+  --text-light: #6f655d;
+  --text-lighter: #9b8f84;
+  --border: rgba(76, 58, 44, 0.12);
+  --border-strong: rgba(76, 58, 44, 0.2);
+  --shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-lg: 0 10px 24px rgba(72, 52, 35, 0.04);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 10px;
   --transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -89,7 +92,7 @@ async function handleImported() {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
@@ -97,9 +100,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 .app {
   display: flex;
   height: 100vh;
+  background: #f6f1e8;
 }
 
 /* Scrollbar */
@@ -112,12 +123,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6D3D1;
+  background: #d5c7b8;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A8A29E;
+  background: #baa693;
 }
 
 /* Animations */

@@ -238,19 +238,18 @@ async function saveEdit(id: number) {
 
 <style scoped>
 .sidebar {
-  width: 260px;
-  background: linear-gradient(180deg, #151515 0%, #0F0F10 100%);
-  color: #F5F5F2;
+  width: 272px;
+  background: #f7f1e8;
+  color: var(--text);
   display: flex;
   flex-direction: column;
   height: 100vh;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid var(--border);
   position: relative;
 }
 
 .sidebar-header {
-  padding: 24px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 20px 16px;
 }
 
 .logo {
@@ -260,20 +259,27 @@ async function saveEdit(id: number) {
 }
 
 .logo-icon {
-  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #ebe0d4;
 }
 
 .logo-text {
-  font-size: 16px;
-  font-weight: 600;
-  color: #F5F5F2;
-  letter-spacing: -0.3px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0;
 }
 
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 12px;
+  padding: 8px 12px 16px;
 }
 
 .nav-group {
@@ -282,8 +288,8 @@ async function saveEdit(id: number) {
 
 .nav-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 8px 12px;
+  background: rgba(76, 58, 44, 0.08);
+  margin: 10px 12px;
 }
 
 .nav-group-header {
@@ -293,18 +299,18 @@ async function saveEdit(id: number) {
   padding: 8px 12px;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(245, 245, 242, 0.62);
+  color: var(--text-lighter);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
 }
 
 .btn-add {
   width: 24px;
   height: 24px;
-  border: none;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(245, 245, 242, 0.72);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-light);
+  border-radius: 7px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -313,8 +319,9 @@ async function saveEdit(id: number) {
 }
 
 .btn-add:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  background: #f1e7dc;
+  color: var(--primary);
+  border-color: var(--border-strong);
 }
 
 .btn-add svg {
@@ -326,33 +333,37 @@ async function saveEdit(id: number) {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: 11px 14px;
+  border-radius: 13px;
   cursor: pointer;
   transition: var(--transition);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   animation: slideIn 0.3s ease forwards;
   opacity: 0;
+  color: var(--text-light);
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: #f2e8de;
+  color: var(--primary);
 }
 
 .nav-item.active {
-  background: rgba(255, 255, 255, 0.10);
-  color: #FFFFFF;
+  background: #eee3d7;
+  color: var(--primary);
+  border: 1px solid rgba(188, 106, 70, 0.16);
+  box-shadow: none;
 }
 
 .nav-icon {
   width: 18px;
   height: 18px;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .nav-item.active .nav-icon {
   opacity: 1;
-  color: #FFFFFF;
+  color: var(--accent);
 }
 
 .add-form {
@@ -364,28 +375,28 @@ async function saveEdit(id: number) {
 
 .add-form input {
   flex: 1;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFFFFF;
-  border-radius: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  background: #fbf7f1;
+  color: var(--primary);
+  border-radius: 10px;
   font-size: 13px;
   transition: var(--transition);
 }
 
 .add-form input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+  border-color: rgba(188, 106, 70, 0.36);
+  box-shadow: 0 0 0 4px rgba(188, 106, 70, 0.08);
 }
 
 .btn-confirm {
   width: 36px;
   height: 36px;
   border: none;
-  background: #FFFFFF;
-  color: #111111;
-  border-radius: 8px;
+  background: var(--primary);
+  color: #fff9f3;
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -394,7 +405,7 @@ async function saveEdit(id: number) {
 }
 
 .btn-confirm:hover {
-  background: #F4F4F5;
+  background: var(--primary-light);
 }
 
 .btn-confirm svg {
@@ -416,18 +427,18 @@ async function saveEdit(id: number) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .edit-input {
   flex: 1;
   min-width: 0;
-  padding: 4px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: #FFFFFF;
-  color: #1C1917;
-  border-radius: 6px;
-  font-size: 14px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  background: #fbf7f1;
+  color: var(--primary);
+  border-radius: 8px;
+  font-size: 13px;
   outline: none;
 }
 
@@ -436,10 +447,10 @@ async function saveEdit(id: number) {
 }
 
 .btn-text {
-  border: 1px solid #E7E5E4;
-  background: #FFFFFF;
-  color: #1C1917;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fbf7f1;
+  color: var(--primary);
+  border-radius: 7px;
   font-size: 12px;
   height: 24px;
   padding: 0 8px;
@@ -448,24 +459,24 @@ async function saveEdit(id: number) {
 }
 
 .btn-text.save {
-  background: #1C1917;
-  color: #FAFAF8;
-  border-color: #1C1917;
+  background: var(--primary);
+  color: #faf5ee;
+  border-color: var(--primary);
 }
 
 .btn-text.cancel:hover {
-  background: #F5F5F4;
+  background: #f5ece3;
 }
 
 .btn-text.save:hover {
-  background: #292524;
+  background: var(--primary-light);
 }
 
 .btn-edit {
   opacity: 0;
   background: none;
   border: none;
-  color: rgba(245, 245, 242, 0.72);
+  color: var(--text-lighter);
   cursor: pointer;
   width: 24px;
   height: 24px;
@@ -487,15 +498,15 @@ async function saveEdit(id: number) {
 
 .btn-edit:hover {
   opacity: 1 !important;
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background: #f1e7dc;
+  color: var(--primary);
 }
 
 .btn-delete {
   opacity: 0;
   background: none;
   border: none;
-  color: rgba(245, 245, 242, 0.44);
+  color: #b79b8c;
   cursor: pointer;
   width: 24px;
   height: 24px;
@@ -517,8 +528,8 @@ async function saveEdit(id: number) {
 
 .btn-delete:hover {
   opacity: 1 !important;
-  background: rgba(239, 68, 68, 0.16);
-  color: #FCA5A5;
+  background: #fae8e3;
+  color: var(--danger);
 }
 
 .confirm-overlay {
@@ -528,17 +539,16 @@ async function saveEdit(id: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(17, 17, 17, 0.36);
-  backdrop-filter: blur(10px);
+  background: rgba(43, 30, 21, 0.14);
 }
 
 .confirm-dialog {
   width: min(420px, calc(100vw - 40px));
   padding: 24px;
-  border-radius: 12px;
-  color: #111111;
-  background: #FFFFFF;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+  border-radius: 16px;
+  color: var(--primary);
+  background: #fffdfa;
+  box-shadow: var(--shadow-lg);
 }
 
 .confirm-dialog h3 {
@@ -549,7 +559,7 @@ async function saveEdit(id: number) {
 .confirm-dialog p {
   font-size: 14px;
   line-height: 1.6;
-  color: #5F6368;
+  color: var(--text-light);
 }
 
 .confirm-actions {
@@ -570,28 +580,28 @@ async function saveEdit(id: number) {
 }
 
 .btn-cancel {
-  color: #1C1917;
-  border: 1px solid #E7E5E4;
-  background: #FFFFFF;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: #fbf7f1;
 }
 
 .btn-cancel:hover {
-  background: #F5F5F4;
+  background: #f1e7dc;
 }
 
 .btn-danger {
   color: white;
   border: none;
-  background: #DC2626;
+  background: var(--danger);
 }
 
 .btn-danger:hover {
-  background: #B91C1C;
+  background: #aa5047;
 }
 
 .sidebar-footer {
   padding: 16px 20px;
-  border-top: 1px solid #E7E5E4;
+  border-top: 1px solid var(--border);
 }
 
 .user-info {
@@ -599,13 +609,13 @@ async function saveEdit(id: number) {
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: #A8A29E;
+  color: var(--text-lighter);
 }
 
 .avatar {
   width: 32px;
   height: 32px;
-  background: #F5F5F4;
+  background: #ebe0d4;
   border-radius: 8px;
   display: flex;
   align-items: center;

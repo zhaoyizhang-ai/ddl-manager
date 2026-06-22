@@ -236,7 +236,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #FAFAF8;
+  background: transparent;
   overflow: hidden;
   animation: fadeIn 0.3s ease;
 }
@@ -245,22 +245,20 @@ function handleGlobalShortcut(event: KeyboardEvent) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 28px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E7E5E4;
+  padding: 28px 32px 18px;
 }
 
 .title-group h1 {
-  font-size: 20px;
-  font-weight: 600;
-  color: #1C1917;
-  letter-spacing: -0.3px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0;
 }
 
 .subtitle {
-  font-size: 13px;
-  color: #78716C;
-  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 6px;
   display: block;
 }
 
@@ -272,19 +270,20 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 
 .view-toggle {
   display: flex;
-  background: #F5F5F4;
-  border-radius: 8px;
-  padding: 3px;
+  background: transparent;
+  border-radius: 14px;
+  padding: 4px;
   gap: 2px;
+  border: 1px solid var(--border);
 }
 
 .view-toggle button {
   padding: 8px 12px;
   border: none;
   background: transparent;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
-  color: #78716C;
+  color: var(--text-light);
   transition: var(--transition);
   display: flex;
   align-items: center;
@@ -297,25 +296,25 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .view-toggle button:hover {
-  color: #1C1917;
-  background: #E7E5E4;
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .view-toggle button.active {
-  background: #FFFFFF;
-  color: #1C1917;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  background: #efe4d8;
+  color: var(--primary);
+  box-shadow: none;
 }
 
 .btn-primary {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  background: #1C1917;
-  color: #FAFAF8;
+  padding: 11px 20px;
+  background: var(--primary);
+  color: #fff9f3;
   border: none;
-  border-radius: 8px;
+  border-radius: 14px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -328,90 +327,90 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .btn-primary:hover {
-  background: #292524;
+  background: var(--primary-light);
 }
 
 .btn-primary:active {
-  background: #44403C;
+  background: var(--primary-dark);
 }
 
 .stats-bar {
   display: flex;
   gap: 16px;
-  padding: 16px 28px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E7E5E4;
+  padding: 0 32px 16px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .stat-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
-  background: #FAFAF8;
-  border-radius: 8px;
+  padding: 12px 16px;
+  background: #fbf7f1;
+  border-radius: 14px;
   min-width: 100px;
-  border: 1px solid #E7E5E4;
+  border: 1px solid var(--border);
 }
 
 .stat-item.warning {
-  background: #FFFBEB;
-  border-color: #FDE68A;
+  background: #fbf0e4;
+  border-color: rgba(177, 108, 57, 0.22);
 }
 
 .stat-item.warning .stat-value {
-  color: #D97706;
+  color: var(--warning);
 }
 
 .stat-item.danger {
-  background: #FEF2F2;
-  border-color: #FECACA;
+  background: #faebe8;
+  border-color: rgba(183, 89, 80, 0.22);
 }
 
 .stat-item.danger .stat-value {
-  color: #DC2626;
+  color: var(--danger);
 }
 
 .stat-item.success {
-  background: #F0FDF4;
-  border-color: #BBF7D0;
+  background: #eef4ef;
+  border-color: rgba(91, 124, 96, 0.2);
 }
 
 .stat-item.success .stat-value {
-  color: #16A34A;
+  color: var(--success);
 }
 
 .stat-value {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1C1917;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
 }
 
 .stat-label {
   font-size: 12px;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 .dashboard-content {
   flex: 1;
-  padding: 24px 28px;
+  padding: 4px 32px 28px;
   overflow-y: auto;
 }
 
 .history-pill {
   margin-left: auto;
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  background: #FFFFFF;
-  color: #111111;
+  border: 1px solid var(--border);
+  background: #fbf7f1;
+  color: var(--primary);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   font-size: 12px;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .history-pill:hover {
-  background: #F5F3EE;
+  background: #fffdfa;
 }
 
 .modal-overlay {
@@ -420,8 +419,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(28, 25, 23, 0.4);
-  backdrop-filter: blur(4px);
+  background: rgba(43, 30, 21, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -430,22 +428,22 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 
 .confirm-dialog {
   width: min(420px, calc(100vw - 40px));
-  background: #FFFFFF;
-  border-radius: 12px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  background: #fffdfa;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
   padding: 24px;
 }
 
 .confirm-dialog h3 {
   font-size: 18px;
-  color: #1C1917;
+  color: var(--primary);
   margin-bottom: 8px;
 }
 
 .confirm-dialog p {
   font-size: 14px;
   line-height: 1.6;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 .confirm-actions {
@@ -458,7 +456,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 .btn-secondary,
 .btn-danger {
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -466,23 +464,23 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .btn-secondary {
-  background: #FFFFFF;
-  border: 1px solid #E7E5E4;
-  color: #1C1917;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  color: var(--primary);
 }
 
 .btn-secondary:hover {
-  background: #F5F5F4;
+  background: #f5ece3;
 }
 
 .btn-danger {
   border: none;
   color: white;
-  background: #DC2626;
+  background: var(--danger);
 }
 
 .btn-danger:hover {
-  background: #B91C1C;
+  background: #aa5047;
 }
 
 .modal-enter-active,

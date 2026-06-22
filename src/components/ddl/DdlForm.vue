@@ -268,9 +268,9 @@ function getPriorityStyle(priority: number) {
 
 <style scoped>
 .ddl-form {
-  background: #FFFFFF;
+  background: #fffdfa;
   border-radius: 16px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
   max-width: 520px;
   width: 100%;
   animation: scaleIn 0.2s ease;
@@ -288,7 +288,7 @@ function getPriorityStyle(priority: number) {
 .form-header h3 {
   font-size: 18px;
   font-weight: 600;
-  color: #1C1917;
+  color: var(--primary);
 }
 
 .btn-close {
@@ -296,7 +296,7 @@ function getPriorityStyle(priority: number) {
   height: 32px;
   border: none;
   background: transparent;
-  color: #78716C;
+  color: var(--text-light);
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -335,11 +335,11 @@ function getPriorityStyle(priority: number) {
 .form-group select {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #E7E5E4;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   font-size: 14px;
-  color: #1C1917;
-  background: #FAFAF8;
+  color: var(--primary);
+  background: #fbf7f1;
   transition: var(--transition);
   font-family: inherit;
 }
@@ -347,8 +347,9 @@ function getPriorityStyle(priority: number) {
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #D97706;
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.1);
+  border-color: rgba(188, 106, 70, 0.24);
+  box-shadow: none;
+  background: #f1e7dc;
 }
 
 .time-presets {
@@ -360,25 +361,25 @@ function getPriorityStyle(priority: number) {
 
 .preset-btn {
   padding: 6px 12px;
-  border: 1px solid #E7E5E4;
-  border-radius: 6px;
-  background: #FFFFFF;
-  color: #78716C;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fbf7f1;
+  color: var(--text-light);
   font-size: 12px;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .preset-btn:hover {
-  border-color: #D97706;
-  color: #D97706;
-  background: #FFFBEB;
+  border-color: rgba(188, 106, 70, 0.24);
+  color: var(--accent);
+  background: #f1e7dc;
 }
 
 .time-hint {
   margin-top: 6px;
   font-size: 11px;
-  color: #A8A29E;
+  color: var(--text-lighter);
 }
 
 .form-row {
@@ -399,10 +400,10 @@ function getPriorityStyle(priority: number) {
 .priority-option {
   flex: 1;
   padding: 8px 12px;
-  border: 1px solid #E7E5E4;
-  border-radius: 6px;
-  background: #FAFAF8;
-  color: #78716C;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbf7f1;
+  color: var(--text-light);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -410,7 +411,7 @@ function getPriorityStyle(priority: number) {
 }
 
 .priority-option:hover {
-  border-color: #D6D3D1;
+  border-color: var(--border-strong);
 }
 
 .priority-option.active {
@@ -423,8 +424,8 @@ function getPriorityStyle(priority: number) {
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background: #FAFAF8;
-  border-top: 1px solid #E7E5E4;
+  background: #fbf7f1;
+  border-top: 1px solid var(--border);
 }
 
 .btn-primary,
@@ -439,21 +440,21 @@ function getPriorityStyle(priority: number) {
 }
 
 .btn-primary {
-  background: #1C1917;
-  color: #FAFAF8;
+  background: var(--primary);
+  color: #faf5ee;
 }
 
 .btn-primary:hover {
-  background: #292524;
+  background: var(--primary-light);
 }
 
 .btn-secondary {
-  background: #FFFFFF;
-  color: #1C1917;
-  border: 1px solid #E7E5E4;
+  background: #fbf7f1;
+  color: var(--primary);
+  border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  background: #F5F5F4;
+  background: #f1e7dc;
 }
 </style>

@@ -55,41 +55,43 @@ const calendarOptions = computed(() => ({
 <style scoped>
 .calendar-container {
   height: calc(100vh - 112px);
-  background: #FFFFFF;
-  border-radius: 14px;
-  padding: 8px;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: #fffdfa;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
 :deep(.fc) {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --fc-border-color: rgba(17, 17, 17, 0.08);
-  --fc-page-bg-color: #FFFFFF;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fc-border-color: rgba(76, 58, 44, 0.08);
+  --fc-page-bg-color: #fffdfa;
 }
 
 :deep(.fc-toolbar-title) {
-  font-size: 18px !important;
-  font-weight: 600 !important;
-  color: #111111 !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: var(--primary) !important;
 }
 
 :deep(.fc-button-primary) {
-  background: #111111 !important;
-  border-color: #111111 !important;
+  background: #fbf7f1 !important;
+  border-color: var(--border) !important;
+  color: var(--primary) !important;
   border-radius: 999px !important;
   font-weight: 500 !important;
   box-shadow: none !important;
 }
 
 :deep(.fc-button-primary:hover) {
-  background: #292524 !important;
-  border-color: #292524 !important;
+  background: #f1e7dc !important;
+  border-color: var(--border-strong) !important;
 }
 
 :deep(.fc-button-primary.fc-button-active) {
-  background: #2A2A2A !important;
-  border-color: #2A2A2A !important;
+  background: #efe4d8 !important;
+  border-color: rgba(188, 106, 70, 0.12) !important;
+  color: var(--primary) !important;
 }
 
 :deep(.fc-daygrid-event) {
@@ -114,6 +116,6 @@ const calendarOptions = computed(() => ({
 }
 
 :deep(.fc-day-today) {
-  background: rgba(17, 17, 17, 0.03) !important;
+  background: rgba(188, 106, 70, 0.06) !important;
 }
 </style>

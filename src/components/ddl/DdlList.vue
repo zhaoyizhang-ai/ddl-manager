@@ -202,31 +202,31 @@ const courseGroups = computed(() => {
 .ddl-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .course-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .course-group-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 2px 2px;
+  padding: 6px 4px 2px;
 }
 
 .course-group-header h3 {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: #111111;
+  color: var(--primary);
 }
 
 .course-group-header span:last-child {
   font-size: 12px;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 .course-dot {
@@ -240,23 +240,25 @@ const courseGroups = computed(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 16px;
-  background: #FFFFFF;
-  border-radius: 12px;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 14px 18px;
+  background: #fffdfa;
+  border-radius: 18px;
+  border: 1px solid var(--border);
   transition: var(--transition);
   animation: fadeIn 0.3s ease forwards;
   opacity: 0;
+  box-shadow: none;
 }
 
 .ddl-item:hover {
-  border-color: rgba(17, 17, 17, 0.14);
-  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.04);
+  border-color: var(--border-strong);
+  box-shadow: none;
+  transform: translateY(-1px);
 }
 
 .ddl-item.done {
-  opacity: 0.5;
-  background: #FAFAF8;
+  opacity: 0.72;
+  background: #f7f1e9;
 }
 
 /* Checkbox */
@@ -273,15 +275,16 @@ const courseGroups = computed(() => {
 .checkbox-custom {
   width: 20px;
   height: 20px;
-  border: 2px solid #D6D3D1;
+  border: 1.5px solid #d6c5b5;
   border-radius: 50%;
   transition: var(--transition);
   position: relative;
+  background: rgba(255, 255, 255, 0.76);
 }
 
 .checkbox-wrapper input:checked + .checkbox-custom {
-  background: #16A34A;
-  border-color: #16A34A;
+  background: var(--success);
+  border-color: var(--success);
 }
 
 .checkbox-wrapper input:checked + .checkbox-custom::after {
@@ -298,9 +301,9 @@ const courseGroups = computed(() => {
 
 /* Priority line */
 .ddl-priority-line {
-  width: 3px;
-  height: 36px;
-  border-radius: 2px;
+  width: 4px;
+  height: 40px;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
@@ -311,15 +314,15 @@ const courseGroups = computed(() => {
 }
 
 .ddl-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: #111111;
+  color: var(--primary);
   margin-bottom: 6px;
 }
 
 .ddl-title.completed {
   text-decoration: line-through;
-  color: #A8A29E;
+  color: var(--text-lighter);
 }
 
 .ddl-meta {
@@ -328,8 +331,8 @@ const courseGroups = computed(() => {
 }
 
 .tag {
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 500;
 }
@@ -344,20 +347,20 @@ const courseGroups = computed(() => {
 .time-main {
   font-size: 14px;
   font-weight: 600;
-  color: #1C1917;
+  color: var(--primary);
 }
 
 .time-detail {
   font-size: 11px;
-  color: #A8A29E;
+  color: var(--text-lighter);
   margin-top: 2px;
 }
 
-.ddl-time.urgent .time-main { color: #DC2626; }
-.ddl-time.warning .time-main { color: #D97706; }
-.ddl-time.safe .time-main { color: #16A34A; }
-.ddl-time.done .time-main { color: #A8A29E; }
-.ddl-time.overdue .time-main { color: #DC2626; }
+.ddl-time.urgent .time-main { color: var(--danger); }
+.ddl-time.warning .time-main { color: var(--warning); }
+.ddl-time.safe .time-main { color: var(--success); }
+.ddl-time.done .time-main { color: var(--text-lighter); }
+.ddl-time.overdue .time-main { color: var(--danger); }
 
 /* Actions */
 .ddl-actions {
@@ -374,10 +377,10 @@ const courseGroups = computed(() => {
 .btn-icon {
   width: 32px;
   height: 32px;
-  border: none;
-  background: transparent;
-  color: #78716C;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f6eee5;
+  color: var(--text-light);
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -391,13 +394,14 @@ const courseGroups = computed(() => {
 }
 
 .btn-icon:hover {
-  background: #F5F5F4;
-  color: #1C1917;
+  background: #f1e7dc;
+  color: var(--primary);
+  border-color: var(--border);
 }
 
 .btn-icon.danger:hover {
-  background: #FEF2F2;
-  color: #DC2626;
+  background: #fae8e3;
+  color: var(--danger);
 }
 
 /* Empty state */
@@ -415,13 +419,13 @@ const courseGroups = computed(() => {
 .empty-title {
   font-size: 18px;
   font-weight: 600;
-  color: #1C1917;
+  color: var(--primary);
   margin-bottom: 8px;
 }
 
 .empty-desc {
   font-size: 14px;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 /* List transition */

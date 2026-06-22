@@ -154,31 +154,29 @@ async function syncToNotion() {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #FAFAF8;
+  background: transparent;
   overflow-y: auto;
   animation: fadeIn 0.3s ease;
 }
 
 .notion-header {
-  padding: 28px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E7E5E4;
+  padding: 28px 32px 18px;
 }
 
 .notion-header h1 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #1C1917;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 .notion-content {
-  padding: 28px;
+  padding: 4px 32px 28px;
   max-width: 640px;
   display: flex;
   flex-direction: column;
@@ -186,9 +184,9 @@ async function syncToNotion() {
 }
 
 .notion-card {
-  background: #FFFFFF;
-  border-radius: 12px;
-  border: 1px solid #E7E5E4;
+  background: #fffdfa;
+  border-radius: 16px;
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -197,8 +195,8 @@ async function syncToNotion() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: #FAFAF8;
-  border-bottom: 1px solid #E7E5E4;
+  background: #fbf7f1;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-icon {
@@ -208,13 +206,13 @@ async function syncToNotion() {
 .card-header h3 {
   font-size: 16px;
   font-weight: 600;
-  color: #1C1917;
+  color: var(--primary);
   margin-bottom: 2px;
 }
 
 .card-header p {
   font-size: 13px;
-  color: #78716C;
+  color: var(--text-light);
 }
 
 .card-body {
@@ -229,35 +227,36 @@ async function syncToNotion() {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: #78716C;
+  color: var(--text-light);
   margin-bottom: 8px;
 }
 
 .form-group input {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #E7E5E4;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   font-size: 14px;
-  color: #1C1917;
-  background: #FAFAF8;
+  color: var(--primary);
+  background: #fbf7f1;
   transition: var(--transition);
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #D97706;
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.1);
+  border-color: rgba(188, 106, 70, 0.24);
+  box-shadow: none;
+  background: #f1e7dc;
 }
 
 .form-hint {
   margin-top: 6px;
   font-size: 12px;
-  color: #A8A29E;
+  color: var(--text-lighter);
 }
 
 .form-hint a {
-  color: #D97706;
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -268,8 +267,8 @@ async function syncToNotion() {
 .btn-primary {
   width: 100%;
   padding: 12px 24px;
-  background: #1C1917;
-  color: #FAFAF8;
+  background: var(--primary);
+  color: #faf5ee;
   border: none;
   border-radius: 8px;
   font-size: 15px;
@@ -279,7 +278,7 @@ async function syncToNotion() {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #292524;
+  background: var(--primary-light);
 }
 
 .btn-primary:disabled {
@@ -297,28 +296,28 @@ async function syncToNotion() {
 }
 
 .result-card.success {
-  background: #F0FDF4;
-  color: #16A34A;
-  border: 1px solid #BBF7D0;
+  background: #f3f7f3;
+  color: var(--success);
+  border: 1px solid #cfe1d2;
 }
 
 .result-card.error {
-  background: #FEF2F2;
-  color: #DC2626;
-  border: 1px solid #FECACA;
+  background: #fbefed;
+  color: var(--danger);
+  border: 1px solid #ebd0ca;
 }
 
 .info-card {
-  background: #FFFFFF;
-  border-radius: 12px;
-  border: 1px solid #E7E5E4;
+  background: #fffdfa;
+  border-radius: 16px;
+  border: 1px solid var(--border);
   padding: 24px;
 }
 
 .info-card h3 {
   font-size: 15px;
   font-weight: 600;
-  color: #1C1917;
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
@@ -332,7 +331,7 @@ async function syncToNotion() {
   padding-left: 20px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: #78716C;
+  color: var(--text-light);
   line-height: 1.5;
 }
 
@@ -340,6 +339,6 @@ async function syncToNotion() {
   content: '•';
   position: absolute;
   left: 0;
-  color: #D97706;
+  color: var(--accent);
 }
 </style>
