@@ -8,6 +8,7 @@ const props = defineProps<{
   items: DdlItem[]
   grouped?: boolean
   projects?: Project[]
+  variant?: 'default' | 'ghost'
 }>()
 
 const emit = defineEmits<{
@@ -79,7 +80,7 @@ const courseGroups = computed(() => {
             v-for="(item, index) in group.items"
             :key="item.id"
             class="ddl-item"
-            :class="{ done: item.status === 2 }"
+            :class="[props.variant === 'ghost' ? 'ghost' : '', { done: item.status === 2 }]"
             :style="{ animationDelay: `${index * 20}ms` }"
           >
             <div class="ddl-checkbox">
@@ -130,7 +131,7 @@ const courseGroups = computed(() => {
         v-for="(item, index) in items"
         :key="item.id"
         class="ddl-item"
-        :class="{ done: item.status === 2 }"
+        :class="[props.variant === 'ghost' ? 'ghost' : '', { done: item.status === 2 }]"
         :style="{ animationDelay: `${index * 30}ms` }"
       >
         <div class="ddl-checkbox">
@@ -224,10 +225,11 @@ const courseGroups = computed(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 18px;
-  background: #fffdfa;
-  border-radius: 18px;
-  border: 1px solid var(--border);
+  padding: 14px 6px 14px 2px;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(76, 58, 44, 0.08);
   transition: var(--transition);
   animation: fadeIn 0.3s ease forwards;
   opacity: 0;
@@ -235,14 +237,18 @@ const courseGroups = computed(() => {
 }
 
 .ddl-item:hover {
-  border-color: var(--border-strong);
+  border-color: rgba(76, 58, 44, 0.12);
   box-shadow: none;
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .ddl-item.done {
-  opacity: 0.72;
-  background: #f7f1e9;
+  opacity: 0.82;
+}
+
+.ddl-item.ghost {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Checkbox */
@@ -291,7 +297,7 @@ const courseGroups = computed(() => {
 
 .ddl-title {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 450;
   color: var(--primary);
   margin-bottom: 6px;
 }
@@ -307,10 +313,12 @@ const courseGroups = computed(() => {
 }
 
 .tag {
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 0;
+  border-radius: 0;
   font-size: 11px;
   font-weight: 500;
+  background: transparent !important;
+  color: var(--text-lighter) !important;
 }
 
 /* Time */
@@ -322,7 +330,7 @@ const courseGroups = computed(() => {
 
 .time-main {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary);
 }
 
@@ -341,7 +349,7 @@ const courseGroups = computed(() => {
 /* Actions */
 .ddl-actions {
   display: flex;
-  gap: 4px;
+  gap: 10px;
   opacity: 0;
   transition: var(--transition);
 }
@@ -351,12 +359,12 @@ const courseGroups = computed(() => {
 }
 
 .btn-icon {
-  width: 32px;
-  height: 32px;
-  border: 1px solid transparent;
-  background: #f6eee5;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
   color: var(--text-light);
-  border-radius: 10px;
+  border-radius: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -365,18 +373,15 @@ const courseGroups = computed(() => {
 }
 
 .btn-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .btn-icon:hover {
-  background: #f1e7dc;
   color: var(--primary);
-  border-color: var(--border);
 }
 
 .btn-icon.danger:hover {
-  background: #fae8e3;
   color: var(--danger);
 }
 

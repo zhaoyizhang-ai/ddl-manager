@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import AppSidebar from './components/layout/AppSidebar.vue'
 import DashboardView from './pages/DashboardView.vue'
 import ImportView from './pages/ImportView.vue'
@@ -35,6 +35,43 @@ async function handleImported() {
   currentView.value = 'list'
   dashboardRefreshKey.value += 1
 }
+
+function handleGlobalShortcut(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const isTyping = target?.matches('input, textarea, select, [contenteditable="true"]')
+  if (!(event.metaKey || event.ctrlKey) || isTyping) return
+
+  switch (event.key) {
+    case '1':
+      event.preventDefault()
+      handleNavigate('list')
+      break
+    case '2':
+      event.preventDefault()
+      handleNavigate('calendar')
+      break
+    case '3':
+      event.preventDefault()
+      handleNavigate('history')
+      break
+    case '4':
+      event.preventDefault()
+      handleNavigate('import')
+      break
+    case '5':
+      event.preventDefault()
+      handleNavigate('notion')
+      break
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalShortcut)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleGlobalShortcut)
+})
 </script>
 
 <template>
@@ -58,7 +95,7 @@ async function handleImported() {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap');
 
 :root {
   --primary: #2b241f;
@@ -92,7 +129,7 @@ async function handleImported() {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;

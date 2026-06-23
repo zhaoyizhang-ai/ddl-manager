@@ -199,6 +199,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
         :grouped="projectId == null"
         :items="currentHistory"
         :projects="projectList"
+        variant="ghost"
         @toggle="handleToggle"
         @delete="requestDelete"
         @edit="handleHistoryEdit"
@@ -271,23 +272,24 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 .view-toggle {
   display: flex;
   background: transparent;
-  border-radius: 14px;
-  padding: 4px;
+  border-radius: 0;
+  padding: 0;
   gap: 2px;
-  border: 1px solid var(--border);
+  border: none;
 }
 
 .view-toggle button {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: none;
   background: transparent;
-  border-radius: 10px;
+  border-radius: 0;
   cursor: pointer;
   color: var(--text-light);
   transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
+  border-bottom: 1px solid transparent;
 }
 
 .view-toggle button svg {
@@ -297,28 +299,28 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 
 .view-toggle button:hover {
   color: var(--primary);
-  background: rgba(255, 255, 255, 0.8);
 }
 
 .view-toggle button.active {
-  background: #efe4d8;
+  background: transparent;
   color: var(--primary);
-  box-shadow: none;
+  border-bottom-color: rgba(76, 58, 44, 0.28);
 }
 
 .btn-primary {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 20px;
-  background: var(--primary);
-  color: #fff9f3;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--primary);
   border: none;
-  border-radius: 14px;
+  border-radius: 0;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
   transition: var(--transition);
+  border-bottom: 1px solid transparent;
 }
 
 .btn-primary svg {
@@ -327,11 +329,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .btn-primary:hover {
-  background: var(--primary-light);
-}
-
-.btn-primary:active {
-  background: var(--primary-dark);
+  border-bottom-color: rgba(76, 58, 44, 0.24);
 }
 
 .stats-bar {
@@ -340,22 +338,22 @@ function handleGlobalShortcut(event: KeyboardEvent) {
   padding: 0 32px 16px;
   align-items: center;
   flex-wrap: wrap;
+  border-bottom: 1px solid rgba(76, 58, 44, 0.08);
 }
 
 .stat-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
-  background: #fbf7f1;
-  border-radius: 14px;
+  padding: 2px 0 10px;
+  background: transparent;
+  border-radius: 0;
   min-width: 100px;
-  border: 1px solid var(--border);
+  border: none;
 }
 
 .stat-item.warning {
-  background: #fbf0e4;
-  border-color: rgba(177, 108, 57, 0.22);
+  background: transparent;
 }
 
 .stat-item.warning .stat-value {
@@ -363,8 +361,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .stat-item.danger {
-  background: #faebe8;
-  border-color: rgba(183, 89, 80, 0.22);
+  background: transparent;
 }
 
 .stat-item.danger .stat-value {
@@ -372,8 +369,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .stat-item.success {
-  background: #eef4ef;
-  border-color: rgba(91, 124, 96, 0.2);
+  background: transparent;
 }
 
 .stat-item.success .stat-value {
@@ -381,8 +377,8 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 }
 
 .stat-value {
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
   color: var(--primary);
 }
 
@@ -399,18 +395,19 @@ function handleGlobalShortcut(event: KeyboardEvent) {
 
 .history-pill {
   margin-left: auto;
-  border: 1px solid var(--border);
-  background: #fbf7f1;
+  border: none;
+  background: transparent;
   color: var(--primary);
-  border-radius: 999px;
-  padding: 9px 15px;
+  border-radius: 0;
+  padding: 2px 0 10px;
   font-size: 12px;
   cursor: pointer;
   transition: var(--transition);
+  border-bottom: 1px solid transparent;
 }
 
 .history-pill:hover {
-  background: #fffdfa;
+  border-bottom-color: rgba(76, 58, 44, 0.24);
 }
 
 .modal-overlay {

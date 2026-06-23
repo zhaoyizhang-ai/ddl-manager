@@ -24,7 +24,7 @@ const calendarOptions = computed(() => ({
   initialView: 'dayGridMonth',
   initialDate: getInitialDate(props.items),
   headerToolbar: {
-    left: 'prev,next today',
+    left: 'prev,next',
     center: 'title',
     right: '',
   },
@@ -61,14 +61,14 @@ const calendarOptions = computed(() => ({
 }
 
 :deep(.fc) {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   --fc-border-color: rgba(76, 58, 44, 0.08);
   --fc-page-bg-color: #fffdfa;
 }
 
 :deep(.fc-toolbar-title) {
   font-size: 22px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   color: var(--primary) !important;
 }
 
@@ -96,8 +96,8 @@ const calendarOptions = computed(() => ({
   display: block;
   width: 100%;
   max-width: 100%;
-  padding: 1px 5px;
-  border-radius: 6px;
+  padding: 1px 4px;
+  border-radius: 4px;
   font-size: 10px;
   border: none;
 }
@@ -108,8 +108,8 @@ const calendarOptions = computed(() => ({
 
 :deep(.fc-daygrid-event-harness) {
   margin-top: 1px;
-  width: 50%;
-  max-width: 50%;
+  width: 38%;
+  max-width: 38%;
   min-width: 0;
 }
 
@@ -119,7 +119,19 @@ const calendarOptions = computed(() => ({
   text-overflow: ellipsis;
 }
 
+:deep(.fc-col-header-cell-cushion),
+:deep(.fc-daygrid-day-number) {
+  font-weight: 500;
+  color: var(--text-light);
+}
+
 :deep(.fc-day-today) {
-  background: rgba(188, 106, 70, 0.06) !important;
+  background: transparent !important;
+}
+
+:deep(.fc .fc-scrollgrid),
+:deep(.fc-theme-standard td),
+:deep(.fc-theme-standard th) {
+  border-color: rgba(76, 58, 44, 0.07) !important;
 }
 </style>

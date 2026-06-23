@@ -101,6 +101,7 @@ async function saveEdit(id: number) {
             <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a1 1 0 100-2H4V5h12a1 1 0 100-2H4zm2 4a1 1 0 011-1h7a1 1 0 110 2H7a1 1 0 01-1-1zm0 4a1 1 0 011-1h7a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>所有 DDL</span>
+          <span class="shortcut-hint">⌘1</span>
         </div>
 
         <div
@@ -112,6 +113,7 @@ async function saveEdit(id: number) {
             <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
           </svg>
           <span>日历</span>
+          <span class="shortcut-hint">⌘2</span>
         </div>
 
         <div
@@ -123,6 +125,7 @@ async function saveEdit(id: number) {
             <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 4a1 1 0 10-2 0v4.382l2.447 2.447a1 1 0 101.414-1.414L11 9.586V6z" clip-rule="evenodd"/>
           </svg>
           <span>历史任务</span>
+          <span class="shortcut-hint">⌘3</span>
         </div>
 
         <div class="nav-divider"></div>
@@ -136,6 +139,7 @@ async function saveEdit(id: number) {
             <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
           </svg>
           <span>教学网导入</span>
+          <span class="shortcut-hint">⌘4</span>
         </div>
 
         <div
@@ -147,6 +151,7 @@ async function saveEdit(id: number) {
             <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v6.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 10.586V4a1 1 0 011-1zm-6 12a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>导出到 Notion</span>
+          <span class="shortcut-hint">⌘5</span>
         </div>
       </div>
 
@@ -341,6 +346,13 @@ async function saveEdit(id: number) {
   animation: slideIn 0.3s ease forwards;
   opacity: 0;
   color: var(--text-light);
+}
+
+.shortcut-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-lighter);
+  letter-spacing: 0.01em;
 }
 
 .nav-item:hover {
