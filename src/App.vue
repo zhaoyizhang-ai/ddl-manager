@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import AppSidebar from './components/layout/AppSidebar.vue'
 import DashboardView from './pages/DashboardView.vue'
 import ImportView from './pages/ImportView.vue'
 import NotionView from './pages/NotionView.vue'
+import { useProject } from './composables/useProject'
 
 const selectedProjectId = ref<number | null>(null)
-const currentView = ref<'list' | 'calendar' | 'import' | 'notion'>('list')
-const viewMode = ref<'list' | 'calendar'>('list')
+const currentView = ref<'list' | 'calendar' | 'history' | 'import' | 'notion'>('list')
+const viewMode = ref<'list' | 'calendar' | 'history'>('list')
+const dashboardRefreshKey = ref(0)
+const { fetchProjects } = useProject()
 
 function handleSelectProject(id: number | null) {
   selectedProjectId.value = id
@@ -15,57 +18,108 @@ function handleSelectProject(id: number | null) {
   viewMode.value = 'list'
 }
 
-function handleNavigate(view: 'list' | 'calendar' | 'import' | 'notion') {
-  if (view === 'list' || view === 'calendar') {
+function handleNavigate(view: 'list' | 'calendar' | 'history' | 'import' | 'notion') {
+  if (view === 'list' || view === 'calendar' || view === 'history') {
+    selectedProjectId.value = null
     viewMode.value = view
     currentView.value = view
   } else {
     currentView.value = view
   }
 }
+
+async function handleImported() {
+  await fetchProjects()
+  selectedProjectId.value = null
+  viewMode.value = 'list'
+  currentView.value = 'list'
+  dashboardRefreshKey.value += 1
+}
+
+function handleGlobalShortcut(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const isTyping = target?.matches('input, textarea, select, [contenteditable="true"]')
+  if (!(event.metaKey || event.ctrlKey) || isTyping) return
+
+  switch (event.key) {
+    case '1':
+      event.preventDefault()
+      handleNavigate('list')
+      break
+    case '2':
+      event.preventDefault()
+      handleNavigate('calendar')
+      break
+    case '3':
+      event.preventDefault()
+      handleNavigate('history')
+      break
+    case '4':
+      event.preventDefault()
+      handleNavigate('import')
+      break
+    case '5':
+      event.preventDefault()
+      handleNavigate('notion')
+      break
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalShortcut)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleGlobalShortcut)
+})
 </script>
 
 <template>
   <div class="app">
     <AppSidebar
       :current-view="currentView"
+      :selected-project-id="selectedProjectId"
       @select-project="handleSelectProject"
       @navigate="handleNavigate"
     />
     <DashboardView
-      v-if="currentView === 'list' || currentView === 'calendar'"
+      v-if="currentView === 'list' || currentView === 'calendar' || currentView === 'history'"
+      :key="dashboardRefreshKey"
       :project-id="selectedProjectId"
       :view-mode="viewMode"
       @update:view-mode="viewMode = $event"
     />
-    <ImportView v-else-if="currentView === 'import'" @imported="handleNavigate('list')" />
+    <ImportView v-else-if="currentView === 'import'" @imported="handleImported" />
     <NotionView v-else-if="currentView === 'notion'" :project-id="selectedProjectId" />
   </div>
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --accent: #f59e0b;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --bg: #f8fafc;
-  --bg-dark: #0f172a;
-  --bg-card: #ffffff;
-  --text: #1e293b;
-  --text-light: #64748b;
-  --text-lighter: #94a3b8;
-  --border: #e2e8f0;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
+  --primary: #202322;
+  --primary-light: #343837;
+  --primary-dark: #121413;
+  --accent: #3f7f72;
+  --accent-soft: #e1f0eb;
+  --success: #4b7b58;
+  --warning: #b36b2c;
+  --danger: #b95050;
+  --bg: #f3f2ee;
+  --bg-panel: #eeece6;
+  --bg-card: #fffefa;
+  --text: #202322;
+  --text-light: #636a66;
+  --text-lighter: #929890;
+  --border: rgba(39, 45, 42, 0.11);
+  --border-strong: rgba(39, 45, 42, 0.2);
+  --shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-lg: 0 18px 50px rgba(28, 35, 32, 0.12);
   --radius: 12px;
   --radius-sm: 8px;
-  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-xs: 6px;
+  --transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -75,16 +129,26 @@ function handleNavigate(view: 'list' | 'calendar' | 'import' | 'notion') {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11' 1, 'ss01' 1;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 .app {
   display: flex;
   height: 100vh;
+  background: var(--bg);
 }
 
 /* Scrollbar */
@@ -97,27 +161,27 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--text-lighter);
+  background: #c8ccc3;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-light);
+  background: #aeb5aa;
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideIn {
-  from { opacity: 0; transform: translateX(-20px); }
+  from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.985); }
   to { opacity: 1; transform: scale(1); }
 }
 

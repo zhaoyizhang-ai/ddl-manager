@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { useProject } from '../../composables/useProject'
 import type { DdlItem, CreateDdlPayload } from '../../types/ddl'
-import { PriorityMap } from '../../types/ddl'
 
 const props = defineProps<{
   item?: DdlItem | null
@@ -15,6 +14,8 @@ const emit = defineEmits<{
 }>()
 
 const { projectList, fetchProjects } = useProject()
+const titleInput = ref<HTMLInputElement | null>(null)
+const ddlTimeInput = ref<HTMLInputElement | null>(null)
 
 const form = ref<CreateDdlPayload>({
   project_id: props.defaultProjectId ?? 0,
@@ -60,9 +61,13 @@ onMounted(async () => {
       title: props.item.title,
       description: props.item.description ?? '',
       ddl_time: formatted,
-      priority: props.item.priority,
+      priority: 0,
     }
   }
+
+  await nextTick()
+  titleInput.value?.focus()
+  titleInput.value?.select()
 })
 
 function applyPreset(preset: { value: () => string }) {
@@ -123,6 +128,29 @@ function parseFlexibleTime(input: string): Date | null {
   return isNaN(d.getTime()) ? null : d
 }
 
+function focusTimeInput() {
+  nextTick(() => {
+    ddlTimeInput.value?.focus()
+    ddlTimeInput.value?.select()
+  })
+}
+
+function handleTitleKeydown(event: KeyboardEvent) {
+  if (event.isComposing) return
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    focusTimeInput()
+  }
+}
+
+function handleTimeKeydown(event: KeyboardEvent) {
+  if (event.isComposing) return
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault()
+    handleSubmit()
+  }
+}
+
 function handleSubmit() {
   if (!form.value.title || !form.value.ddl_time || !form.value.project_id) return
 
@@ -132,17 +160,17 @@ function handleSubmit() {
     return
   }
 
-  emit('submit', { ...form.value, ddl_time: d.toISOString() })
+  emit('submit', { ...form.value, description: undefined, ddl_time: d.toISOString(), priority: 0 })
 }
 
-function getPriorityStyle(priority: number) {
-  const color = PriorityMap[priority]?.color || '#6B7280'
-  return {
-    background: color + '15',
-    color: color,
-    borderColor: color + '30',
-  }
-}
+defineExpose({
+  focusTitle: async () => {
+    await nextTick()
+    titleInput.value?.focus()
+    titleInput.value?.select()
+  },
+})
+
 </script>
 
 <template>
@@ -168,21 +196,25 @@ function getPriorityStyle(priority: number) {
 
       <div class="form-group">
         <label>任务标题</label>
-        <input v-model="form.title" placeholder="输入任务标题..." required autofocus />
-      </div>
-
-      <div class="form-group">
-        <label>描述（可选）</label>
-        <textarea v-model="form.description" placeholder="添加详细描述..." rows="3"></textarea>
+        <input
+          ref="titleInput"
+          v-model="form.title"
+          placeholder="输入任务标题..."
+          required
+          autofocus
+          @keydown="handleTitleKeydown"
+        />
       </div>
 
       <div class="form-group">
         <label>截止时间</label>
         <input
+          ref="ddlTimeInput"
           v-model="form.ddl_time"
           type="text"
           placeholder="YYYY-MM-DD HH:MM 或 23:59"
           required
+          @keydown="handleTimeKeydown"
         />
         <div class="time-presets">
           <button
@@ -196,23 +228,6 @@ function getPriorityStyle(priority: number) {
           </button>
         </div>
         <div class="time-hint">支持：23:59（今天）| 24 17:50（本月）| 12-23 17:50（今年）| 2026-12-23 17:50</div>
-      </div>
-
-      <div class="form-group">
-        <label>优先级</label>
-        <div class="priority-selector">
-          <button
-            v-for="(info, key) in PriorityMap"
-            :key="key"
-            type="button"
-            class="priority-option"
-            :class="{ active: form.priority === Number(key) }"
-            :style="form.priority === Number(key) ? getPriorityStyle(Number(key)) : {}"
-            @click="form.priority = Number(key)"
-          >
-            {{ info.label }}
-          </button>
-        </div>
       </div>
     </div>
 
@@ -228,12 +243,13 @@ function getPriorityStyle(priority: number) {
 <style scoped>
 .ddl-form {
   background: var(--bg-card);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
   max-width: 520px;
   width: 100%;
   animation: scaleIn 0.2s ease;
   overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 .form-header {
@@ -247,7 +263,7 @@ function getPriorityStyle(priority: number) {
 .form-header h3 {
   font-size: 18px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary);
 }
 
 .btn-close {
@@ -270,8 +286,8 @@ function getPriorityStyle(priority: number) {
 }
 
 .btn-close:hover {
-  background: var(--bg);
-  color: var(--text);
+  background: rgba(32, 35, 34, 0.06);
+  color: var(--primary);
 }
 
 .form-body {
@@ -291,30 +307,24 @@ function getPriorityStyle(priority: number) {
 }
 
 .form-group input,
-.form-group select,
-.form-group textarea {
+.form-group select {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--primary);
+  background: #f8f8f4;
   transition: var(--transition);
   font-family: inherit;
 }
 
 .form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.form-group select:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 80px;
+  border-color: rgba(63, 127, 114, 0.3);
+  box-shadow: none;
+  background: #fffefa;
 }
 
 .time-presets {
@@ -327,8 +337,8 @@ function getPriorityStyle(priority: number) {
 .preset-btn {
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-card);
+  border-radius: var(--radius-xs);
+  background: #f8f8f4;
   color: var(--text-light);
   font-size: 12px;
   cursor: pointer;
@@ -336,9 +346,9 @@ function getPriorityStyle(priority: number) {
 }
 
 .preset-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: rgba(99, 102, 241, 0.05);
+  border-color: rgba(63, 127, 114, 0.24);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .time-hint {
@@ -356,40 +366,13 @@ function getPriorityStyle(priority: number) {
   flex: 1;
 }
 
-/* Priority selector */
-.priority-selector {
-  display: flex;
-  gap: 8px;
-}
-
-.priority-option {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text-light);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.priority-option:hover {
-  border-color: var(--text-lighter);
-}
-
-.priority-option.active {
-  border-width: 2px;
-}
-
 /* Actions */
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background: var(--bg);
+  background: #f8f8f4;
   border-top: 1px solid var(--border);
 }
 
@@ -397,7 +380,7 @@ function getPriorityStyle(priority: number) {
 .btn-secondary {
   padding: 10px 24px;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -405,23 +388,21 @@ function getPriorityStyle(priority: number) {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  background: var(--primary);
+  color: #fffefa;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+  background: var(--primary-light);
 }
 
 .btn-secondary {
   background: var(--bg-card);
-  color: var(--text);
+  color: var(--primary);
   border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  background: var(--bg);
+  background: #f8f8f4;
 }
 </style>

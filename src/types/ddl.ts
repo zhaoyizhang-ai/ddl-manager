@@ -21,15 +21,15 @@ export interface CreateDdlPayload {
 }
 
 export const PriorityMap: Record<number, { label: string; color: string }> = {
-  0: { label: '低', color: '#6B7280' },
-  1: { label: '中', color: '#3B82F6' },
-  2: { label: '高', color: '#F59E0B' },
-  3: { label: '紧急', color: '#EF4444' },
+  0: { label: '低', color: '#A8A29E' },
+  1: { label: '中', color: '#D97706' },
+  2: { label: '高', color: '#EA580C' },
+  3: { label: '紧急', color: '#DC2626' },
 }
 
 export const StatusMap: Record<number, { label: string; color: string }> = {
-  0: { label: '待处理', color: '#6B7280' },
-  1: { label: '进行中', color: '#3B82F6' },
-  2: { label: '已完成', color: '#10B981' },
-  3: { label: '已过期', color: '#EF4444' },
+  0: { label: '待处理', color: '#78716C' },
+  1: { label: '进行中', color: '#D97706' },
+  2: { label: '已完成', color: '#16A34A' },
+  3: { label: '已过期', color: '#DC2626' },
 }

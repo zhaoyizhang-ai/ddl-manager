@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 import { useProject } from '../composables/useProject'
 
@@ -7,13 +7,14 @@ const emit = defineEmits<{
   imported: []
 }>()
 
-const { projectList, fetchProjects } = useProject()
+const { fetchProjects } = useProject()
 
 const form = ref({
   username: '',
   password: '',
   otp: '',
-  projectId: 0,
+  currentSemesterOnly: true,
+  futureOnly: true,
 })
 
 const loading = ref(false)
@@ -28,15 +29,8 @@ const result = ref<{
   }>
 } | null>(null)
 
-onMounted(async () => {
-  await fetchProjects()
-  if (projectList.value.length > 0) {
-    form.value.projectId = projectList.value[0].id
-  }
-})
-
 async function handleImport() {
-  if (!form.value.username || !form.value.password || !form.value.projectId) {
+  if (!form.value.username || !form.value.password) {
     return
   }
 
@@ -57,10 +51,14 @@ async function handleImport() {
       username: form.value.username,
       password: form.value.password,
       otp: form.value.otp,
-      projectId: form.value.projectId,
+      currentSemesterOnly: form.value.currentSemesterOnly,
+      futureOnly: form.value.futureOnly,
     })
 
     result.value = res
+    if (res.success) {
+      await fetchProjects()
+    }
   } catch (e: any) {
     result.value = {
       success: false,
@@ -80,17 +78,17 @@ function handleDone() {
 <template>
   <div class="import-view">
     <header class="import-header">
-      <h1>📥 教学网导入</h1>
-      <p class="subtitle">一键从北大教学网导入作业和测试的截止时间</p>
+      <h1>教学网导入</h1>
+      <p class="subtitle">导入作业和测试，自动整理到课程下</p>
     </header>
 
     <div class="import-content">
       <div class="import-card">
         <div class="card-header">
-          <div class="card-icon">🔐</div>
+          <div class="card-icon">↗</div>
           <div>
-            <h3>登录北大教学网</h3>
-            <p>使用你的学号和密码登录</p>
+            <h3>导入账号</h3>
+            <p>输入学号和密码开始抓取课程数据</p>
           </div>
         </div>
 
@@ -125,18 +123,20 @@ function handleDone() {
             />
           </div>
 
-          <div class="form-group">
-            <label>导入到项目</label>
-            <select v-model="form.projectId" required>
-              <option v-for="p in projectList" :key="p.id" :value="p.id">
-                {{ p.name }}
-              </option>
-            </select>
+          <div class="options-group">
+            <label class="checkbox-label">
+              <input type="checkbox" v-model="form.currentSemesterOnly" />
+              <span class="checkbox-text">仅导入本学期课程</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" v-model="form.futureOnly" />
+              <span class="checkbox-text">仅导入未过期内容（截止时间在当前之后）</span>
+            </label>
           </div>
 
           <button type="submit" class="btn-import" :disabled="loading">
             <span v-if="loading" class="spinner"></span>
-            <span v-else>🚀 开始导入</span>
+            <span v-else>开始导入</span>
           </button>
         </form>
       </div>
@@ -167,12 +167,12 @@ function handleDone() {
       </div>
 
       <div class="info-card">
-        <h3>💡 使用说明</h3>
+        <h3>说明</h3>
         <ul>
-          <li>此功能会自动登录北大教学网，抓取所有课程的作业和测试截止时间</li>
-          <li>导入的任务会自动添加到你选择的项目中</li>
-          <li>如果启用了 OTP 双因素认证，请填写令牌码</li>
-          <li>导入过程可能需要 1-2 分钟，请耐心等待</li>
+          <li>导入后会自动按课程归类</li>
+          <li>只保留有作业或测试的课程</li>
+          <li>可按需限制本学期或未过期内容</li>
+          <li>如果启用了 OTP，请填写令牌码</li>
         </ul>
       </div>
     </div>
@@ -184,31 +184,31 @@ function handleDone() {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: transparent;
   overflow-y: auto;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.25s ease;
 }
 
 .import-header {
-  padding: 28px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  padding: 24px 32px 14px;
+  border-bottom: 1px solid rgba(39, 45, 42, 0.07);
+  background: rgba(243, 242, 238, 0.78);
 }
 
 .import-header h1 {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 12px;
   color: var(--text-light);
 }
 
 .import-content {
-  padding: 28px;
+  padding: 16px 32px 28px;
   max-width: 640px;
   display: flex;
   flex-direction: column;
@@ -227,18 +227,18 @@ function handleDone() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+  background: #f8f8f4;
   border-bottom: 1px solid var(--border);
 }
 
 .card-icon {
-  font-size: 32px;
+  font-size: 22px;
 }
 
 .card-header h3 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary);
   margin-bottom: 2px;
 }
 
@@ -268,32 +268,60 @@ function handleDone() {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--primary);
+  background: #f8f8f4;
   transition: var(--transition);
+  box-sizing: border-box;
 }
 
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: rgba(63, 127, 114, 0.3);
+  box-shadow: none;
+  background: #fffefa;
+}
+
+.options-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-text {
+  user-select: none;
 }
 
 .btn-import {
   width: 100%;
   padding: 12px 24px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
+  background: var(--primary);
+  color: #fffefa;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -301,12 +329,11 @@ function handleDone() {
 }
 
 .btn-import:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+  background: var(--primary-light);
 }
 
 .btn-import:disabled {
-  opacity: 0.7;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -333,13 +360,13 @@ function handleDone() {
 }
 
 .result-card.success {
-  border-color: var(--success);
-  background: rgba(16, 185, 129, 0.05);
+  border-color: #cfe1d2;
+  background: #f3f7f3;
 }
 
 .result-card.error {
-  border-color: var(--danger);
-  background: rgba(239, 68, 68, 0.05);
+  border-color: #ebd0ca;
+  background: #fbefed;
 }
 
 .result-header {
@@ -356,7 +383,7 @@ function handleDone() {
 .result-header h3 {
   font-size: 18px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary);
 }
 
 .result-message {
@@ -368,7 +395,7 @@ function handleDone() {
 .result-list h4 {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
@@ -384,7 +411,7 @@ function handleDone() {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(39, 45, 42, 0.08);
   font-size: 13px;
 }
 
@@ -400,7 +427,7 @@ function handleDone() {
 
 .item-title {
   flex: 1;
-  color: var(--text);
+  color: var(--primary);
 }
 
 .item-deadline {
@@ -410,28 +437,28 @@ function handleDone() {
 
 .item-kind {
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   font-weight: 500;
 }
 
 .item-kind.assignment {
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--primary);
+  background: #FFFBEB;
+  color: #D97706;
 }
 
 .item-kind.quiz {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--warning);
+  background: #FEF2F2;
+  color: #DC2626;
 }
 
 .btn-done {
   margin-top: 16px;
   padding: 10px 24px;
-  background: var(--success);
-  color: white;
+  background: var(--primary);
+  color: #fffefa;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -439,7 +466,7 @@ function handleDone() {
 }
 
 .btn-done:hover {
-  background: #059669;
+  background: var(--primary-light);
 }
 
 /* Info card */
@@ -453,7 +480,7 @@ function handleDone() {
 .info-card h3 {
   font-size: 15px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
@@ -475,6 +502,6 @@ function handleDone() {
   content: '•';
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--accent);
 }
 </style>
