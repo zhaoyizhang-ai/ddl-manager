@@ -187,37 +187,38 @@ const courseGroups = computed(() => {
 .ddl-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .course-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2px;
 }
 
 .course-group-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 4px 2px;
+  padding: 10px 0 6px;
+  min-height: 32px;
 }
 
 .course-group-header h3 {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 650;
   color: var(--primary);
 }
 
 .course-group-header span:last-child {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-light);
 }
 
 .course-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -225,11 +226,12 @@ const courseGroups = computed(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 6px 14px 2px;
+  min-height: 58px;
+  padding: 10px 8px 10px 0;
   background: transparent;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid rgba(76, 58, 44, 0.08);
+  border-bottom: 1px solid rgba(39, 45, 42, 0.08);
   transition: var(--transition);
   animation: fadeIn 0.3s ease forwards;
   opacity: 0;
@@ -237,7 +239,8 @@ const courseGroups = computed(() => {
 }
 
 .ddl-item:hover {
-  border-color: rgba(76, 58, 44, 0.12);
+  border-color: rgba(39, 45, 42, 0.18);
+  background: rgba(255, 254, 250, 0.45);
   box-shadow: none;
   transform: none;
 }
@@ -263,13 +266,13 @@ const courseGroups = computed(() => {
 }
 
 .checkbox-custom {
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid #d6c5b5;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #bfc7be;
   border-radius: 50%;
   transition: var(--transition);
   position: relative;
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.86);
 }
 
 .checkbox-wrapper input:checked + .checkbox-custom {
@@ -280,10 +283,10 @@ const courseGroups = computed(() => {
 .checkbox-wrapper input:checked + .checkbox-custom::after {
   content: '';
   position: absolute;
-  left: 5px;
-  top: 2px;
-  width: 6px;
-  height: 10px;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
   border: solid white;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
@@ -297,9 +300,10 @@ const courseGroups = computed(() => {
 
 .ddl-title {
   font-size: 14px;
-  font-weight: 450;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--primary);
-  margin-bottom: 6px;
+  margin-bottom: 3px;
 }
 
 .ddl-title.completed {
@@ -310,6 +314,7 @@ const courseGroups = computed(() => {
 .ddl-meta {
   display: flex;
   gap: 6px;
+  align-items: center;
 }
 
 .tag {
@@ -319,25 +324,28 @@ const courseGroups = computed(() => {
   font-weight: 500;
   background: transparent !important;
   color: var(--text-lighter) !important;
+  letter-spacing: 0;
 }
 
 /* Time */
 .ddl-time {
   text-align: right;
-  min-width: 100px;
+  min-width: 106px;
   flex-shrink: 0;
 }
 
 .time-main {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 650;
   color: var(--primary);
+  line-height: 1.2;
 }
 
 .time-detail {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-lighter);
-  margin-top: 2px;
+  margin-top: 3px;
+  line-height: 1.2;
 }
 
 .ddl-time.urgent .time-main { color: var(--danger); }
@@ -349,9 +357,11 @@ const courseGroups = computed(() => {
 /* Actions */
 .ddl-actions {
   display: flex;
-  gap: 10px;
+  gap: 4px;
   opacity: 0;
   transition: var(--transition);
+  width: 48px;
+  justify-content: flex-end;
 }
 
 .ddl-item:hover .ddl-actions {
@@ -359,12 +369,12 @@ const courseGroups = computed(() => {
 }
 
 .btn-icon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border: none;
   background: transparent;
   color: var(--text-light);
-  border-radius: 0;
+  border-radius: var(--radius-xs);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -373,32 +383,41 @@ const courseGroups = computed(() => {
 }
 
 .btn-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
 }
 
 .btn-icon:hover {
   color: var(--primary);
+  background: rgba(32, 35, 34, 0.06);
 }
 
 .btn-icon.danger:hover {
   color: var(--danger);
+  background: rgba(185, 80, 80, 0.08);
 }
 
 /* Empty state */
 .empty-state {
   text-align: center;
-  padding: 60px 20px;
+  padding: 72px 20px;
   animation: fadeIn 0.5s ease;
 }
 
 .empty-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 22px;
 }
 
 .empty-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--primary);
   margin-bottom: 8px;

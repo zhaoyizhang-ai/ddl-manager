@@ -160,23 +160,25 @@ async function syncToNotion() {
 }
 
 .notion-header {
-  padding: 28px 32px 18px;
+  padding: 24px 32px 14px;
+  border-bottom: 1px solid rgba(39, 45, 42, 0.07);
+  background: rgba(243, 242, 238, 0.78);
 }
 
 .notion-header h1 {
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 26px;
+  font-weight: 700;
   color: var(--primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 12px;
   color: var(--text-light);
 }
 
 .notion-content {
-  padding: 4px 32px 28px;
+  padding: 16px 32px 28px;
   max-width: 640px;
   display: flex;
   flex-direction: column;
@@ -184,8 +186,8 @@ async function syncToNotion() {
 }
 
 .notion-card {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   overflow: hidden;
 }
@@ -195,12 +197,12 @@ async function syncToNotion() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: #fbf7f1;
+  background: #f8f8f4;
   border-bottom: 1px solid var(--border);
 }
 
 .card-icon {
-  font-size: 28px;
+  font-size: 22px;
 }
 
 .card-header h3 {
@@ -235,18 +237,18 @@ async function syncToNotion() {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--primary);
-  background: #fbf7f1;
+  background: #f8f8f4;
   transition: var(--transition);
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: rgba(188, 106, 70, 0.24);
+  border-color: rgba(63, 127, 114, 0.3);
   box-shadow: none;
-  background: #f1e7dc;
+  background: #fffefa;
 }
 
 .form-hint {
@@ -268,7 +270,7 @@ async function syncToNotion() {
   width: 100%;
   padding: 12px 24px;
   background: var(--primary);
-  color: #faf5ee;
+  color: #fffefa;
   border: none;
   border-radius: 8px;
   font-size: 15px;
@@ -308,8 +310,8 @@ async function syncToNotion() {
 }
 
 .info-card {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   padding: 24px;
 }

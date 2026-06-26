@@ -190,23 +190,25 @@ function handleDone() {
 }
 
 .import-header {
-  padding: 28px 32px 18px;
+  padding: 24px 32px 14px;
+  border-bottom: 1px solid rgba(39, 45, 42, 0.07);
+  background: rgba(243, 242, 238, 0.78);
 }
 
 .import-header h1 {
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 26px;
+  font-weight: 700;
   color: var(--primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 12px;
   color: var(--text-light);
 }
 
 .import-content {
-  padding: 4px 32px 28px;
+  padding: 16px 32px 28px;
   max-width: 640px;
   display: flex;
   flex-direction: column;
@@ -214,8 +216,8 @@ function handleDone() {
 }
 
 .import-card {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   overflow: hidden;
 }
@@ -225,7 +227,7 @@ function handleDone() {
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: #fbf7f1;
+  background: #f8f8f4;
   border-bottom: 1px solid var(--border);
 }
 
@@ -266,10 +268,10 @@ function handleDone() {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--primary);
-  background: #fbf7f1;
+  background: #f8f8f4;
   transition: var(--transition);
   box-sizing: border-box;
 }
@@ -277,9 +279,9 @@ function handleDone() {
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: rgba(188, 106, 70, 0.24);
+  border-color: rgba(63, 127, 114, 0.3);
   box-shadow: none;
-  background: #f1e7dc;
+  background: #fffefa;
 }
 
 .options-group {
@@ -313,9 +315,9 @@ function handleDone() {
   width: 100%;
   padding: 12px 24px;
   background: var(--primary);
-  color: #FFFFFF;
+  color: #fffefa;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -350,8 +352,8 @@ function handleDone() {
 
 /* Result */
 .result-card {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   padding: 24px;
   animation: fadeIn 0.3s ease;
@@ -401,7 +403,7 @@ function handleDone() {
   max-height: 300px;
   overflow-y: auto;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 .result-item {
@@ -409,7 +411,7 @@ function handleDone() {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(76, 58, 44, 0.08);
+  border-bottom: 1px solid rgba(39, 45, 42, 0.08);
   font-size: 13px;
 }
 
@@ -435,7 +437,7 @@ function handleDone() {
 
 .item-kind {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   font-weight: 500;
 }
@@ -454,9 +456,9 @@ function handleDone() {
   margin-top: 16px;
   padding: 10px 24px;
   background: var(--primary);
-  color: white;
+  color: #fffefa;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -469,8 +471,8 @@ function handleDone() {
 
 /* Info card */
 .info-card {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   padding: 24px;
 }
@@ -500,6 +502,6 @@ function handleDone() {
   content: '•';
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--accent);
 }
 </style>

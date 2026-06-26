@@ -242,13 +242,14 @@ defineExpose({
 
 <style scoped>
 .ddl-form {
-  background: #fffdfa;
-  border-radius: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   max-width: 520px;
   width: 100%;
   animation: scaleIn 0.2s ease;
   overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 .form-header {
@@ -256,7 +257,7 @@ defineExpose({
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #E7E5E4;
+  border-bottom: 1px solid var(--border);
 }
 
 .form-header h3 {
@@ -285,8 +286,8 @@ defineExpose({
 }
 
 .btn-close:hover {
-  background: #F5F5F4;
-  color: #1C1917;
+  background: rgba(32, 35, 34, 0.06);
+  color: var(--primary);
 }
 
 .form-body {
@@ -301,7 +302,7 @@ defineExpose({
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: #78716C;
+  color: var(--text-light);
   margin-bottom: 8px;
 }
 
@@ -310,10 +311,10 @@ defineExpose({
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--primary);
-  background: #fbf7f1;
+  background: #f8f8f4;
   transition: var(--transition);
   font-family: inherit;
 }
@@ -321,9 +322,9 @@ defineExpose({
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: rgba(188, 106, 70, 0.24);
+  border-color: rgba(63, 127, 114, 0.3);
   box-shadow: none;
-  background: #f1e7dc;
+  background: #fffefa;
 }
 
 .time-presets {
@@ -336,8 +337,8 @@ defineExpose({
 .preset-btn {
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: #fbf7f1;
+  border-radius: var(--radius-xs);
+  background: #f8f8f4;
   color: var(--text-light);
   font-size: 12px;
   cursor: pointer;
@@ -345,9 +346,9 @@ defineExpose({
 }
 
 .preset-btn:hover {
-  border-color: rgba(188, 106, 70, 0.24);
+  border-color: rgba(63, 127, 114, 0.24);
   color: var(--accent);
-  background: #f1e7dc;
+  background: var(--accent-soft);
 }
 
 .time-hint {
@@ -371,7 +372,7 @@ defineExpose({
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  background: #fbf7f1;
+  background: #f8f8f4;
   border-top: 1px solid var(--border);
 }
 
@@ -388,7 +389,7 @@ defineExpose({
 
 .btn-primary {
   background: var(--primary);
-  color: #faf5ee;
+  color: #fffefa;
 }
 
 .btn-primary:hover {
@@ -396,12 +397,12 @@ defineExpose({
 }
 
 .btn-secondary {
-  background: #fbf7f1;
+  background: var(--bg-card);
   color: var(--primary);
   border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  background: #f1e7dc;
+  background: #f8f8f4;
 }
 </style>

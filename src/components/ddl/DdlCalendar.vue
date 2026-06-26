@@ -33,7 +33,7 @@ const calendarOptions = computed(() => ({
     id: String(item.id),
     title: item.title,
     start: item.ddl_time,
-    color: item.status === 2 ? '#7b8f7f' : '#b86c4b',
+    color: item.status === 2 ? '#7b8f7f' : '#3f7f72',
     extendedProps: { item },
   })),
   eventClick(info: any) {
@@ -52,43 +52,48 @@ const calendarOptions = computed(() => ({
 
 <style scoped>
 .calendar-container {
-  height: calc(100vh - 112px);
-  background: #fffdfa;
-  border-radius: 16px;
-  padding: 12px;
+  height: calc(100vh - 146px);
+  min-height: 460px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px;
   border: 1px solid var(--border);
   overflow: hidden;
 }
 
 :deep(.fc) {
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-  --fc-border-color: rgba(76, 58, 44, 0.08);
-  --fc-page-bg-color: #fffdfa;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fc-border-color: rgba(39, 45, 42, 0.08);
+  --fc-page-bg-color: #fffefa;
+}
+
+:deep(.fc-header-toolbar) {
+  margin-bottom: 12px !important;
 }
 
 :deep(.fc-toolbar-title) {
-  font-size: 22px !important;
-  font-weight: 700 !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
   color: var(--primary) !important;
 }
 
 :deep(.fc-button-primary) {
-  background: #fbf7f1 !important;
+  background: var(--bg-panel) !important;
   border-color: var(--border) !important;
   color: var(--primary) !important;
-  border-radius: 999px !important;
+  border-radius: var(--radius-sm) !important;
   font-weight: 500 !important;
   box-shadow: none !important;
 }
 
 :deep(.fc-button-primary:hover) {
-  background: #f1e7dc !important;
+  background: #f8f8f4 !important;
   border-color: var(--border-strong) !important;
 }
 
 :deep(.fc-button-primary.fc-button-active) {
-  background: #efe4d8 !important;
-  border-color: rgba(188, 106, 70, 0.12) !important;
+  background: var(--accent-soft) !important;
+  border-color: rgba(63, 127, 114, 0.2) !important;
   color: var(--primary) !important;
 }
 
@@ -96,10 +101,11 @@ const calendarOptions = computed(() => ({
   display: block;
   width: 100%;
   max-width: 100%;
-  padding: 1px 4px;
-  border-radius: 4px;
-  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 11px;
   border: none;
+  line-height: 1.25;
 }
 
 :deep(.fc-daygrid-day-events) {
@@ -107,9 +113,9 @@ const calendarOptions = computed(() => ({
 }
 
 :deep(.fc-daygrid-event-harness) {
-  margin-top: 1px;
-  width: 38%;
-  max-width: 38%;
+  margin-top: 2px;
+  width: min(100%, 128px);
+  max-width: calc(100% - 6px);
   min-width: 0;
 }
 
@@ -125,13 +131,28 @@ const calendarOptions = computed(() => ({
   color: var(--text-light);
 }
 
+:deep(.fc-col-header-cell-cushion) {
+  font-size: 12px;
+  padding: 8px 4px;
+}
+
+:deep(.fc-daygrid-day-number) {
+  font-size: 12px;
+  padding: 7px;
+}
+
 :deep(.fc-day-today) {
-  background: transparent !important;
+  background: rgba(63, 127, 114, 0.06) !important;
 }
 
 :deep(.fc .fc-scrollgrid),
 :deep(.fc-theme-standard td),
 :deep(.fc-theme-standard th) {
-  border-color: rgba(76, 58, 44, 0.07) !important;
+  border-color: rgba(39, 45, 42, 0.07) !important;
+}
+
+:deep(.fc .fc-scrollgrid) {
+  border-radius: 8px;
+  overflow: hidden;
 }
 </style>

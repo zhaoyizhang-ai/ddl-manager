@@ -244,7 +244,7 @@ async function saveEdit(id: number) {
 <style scoped>
 .sidebar {
   width: 272px;
-  background: #f7f1e8;
+  background: var(--bg-panel);
   color: var(--text);
   display: flex;
   flex-direction: column;
@@ -266,17 +266,17 @@ async function saveEdit(id: number) {
 .logo-icon {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  background: #ebe0d4;
+  background: var(--accent-soft);
 }
 
 .logo-text {
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 19px;
+  font-weight: 750;
   color: var(--primary);
   letter-spacing: 0;
 }
@@ -293,7 +293,7 @@ async function saveEdit(id: number) {
 
 .nav-divider {
   height: 1px;
-  background: rgba(76, 58, 44, 0.08);
+  background: rgba(39, 45, 42, 0.08);
   margin: 10px 12px;
 }
 
@@ -315,7 +315,7 @@ async function saveEdit(id: number) {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-light);
-  border-radius: 7px;
+  border-radius: var(--radius-xs);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -324,7 +324,7 @@ async function saveEdit(id: number) {
 }
 
 .btn-add:hover {
-  background: #f1e7dc;
+  background: #f8f8f4;
   color: var(--primary);
   border-color: var(--border-strong);
 }
@@ -339,7 +339,7 @@ async function saveEdit(id: number) {
   align-items: center;
   gap: 12px;
   padding: 11px 14px;
-  border-radius: 13px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: var(--transition);
   margin-bottom: 4px;
@@ -356,15 +356,15 @@ async function saveEdit(id: number) {
 }
 
 .nav-item:hover {
-  background: #f2e8de;
+  background: rgba(255, 254, 250, 0.58);
   color: var(--primary);
 }
 
 .nav-item.active {
-  background: #eee3d7;
+  background: var(--bg-card);
   color: var(--primary);
-  border: 1px solid rgba(188, 106, 70, 0.16);
-  box-shadow: none;
+  border: 1px solid rgba(63, 127, 114, 0.18);
+  box-shadow: 0 1px 2px rgba(28, 35, 32, 0.05);
 }
 
 .nav-icon {
@@ -389,17 +389,17 @@ async function saveEdit(id: number) {
   flex: 1;
   padding: 9px 12px;
   border: 1px solid var(--border);
-  background: #fbf7f1;
+  background: var(--bg-card);
   color: var(--primary);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   transition: var(--transition);
 }
 
 .add-form input:focus {
   outline: none;
-  border-color: rgba(188, 106, 70, 0.36);
-  box-shadow: 0 0 0 4px rgba(188, 106, 70, 0.08);
+  border-color: rgba(63, 127, 114, 0.36);
+  box-shadow: 0 0 0 4px rgba(63, 127, 114, 0.08);
 }
 
 .btn-confirm {
@@ -408,7 +408,7 @@ async function saveEdit(id: number) {
   border: none;
   background: var(--primary);
   color: #fff9f3;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -447,7 +447,7 @@ async function saveEdit(id: number) {
   min-width: 0;
   padding: 6px 8px;
   border: 1px solid var(--border);
-  background: #fbf7f1;
+  background: var(--bg-card);
   color: var(--primary);
   border-radius: 8px;
   font-size: 13px;
@@ -460,7 +460,7 @@ async function saveEdit(id: number) {
 
 .btn-text {
   border: 1px solid var(--border);
-  background: #fbf7f1;
+  background: var(--bg-card);
   color: var(--primary);
   border-radius: 7px;
   font-size: 12px;
@@ -472,12 +472,12 @@ async function saveEdit(id: number) {
 
 .btn-text.save {
   background: var(--primary);
-  color: #faf5ee;
+  color: #fffefa;
   border-color: var(--primary);
 }
 
 .btn-text.cancel:hover {
-  background: #f5ece3;
+  background: #f8f8f4;
 }
 
 .btn-text.save:hover {
@@ -510,7 +510,7 @@ async function saveEdit(id: number) {
 
 .btn-edit:hover {
   opacity: 1 !important;
-  background: #f1e7dc;
+  background: rgba(32, 35, 34, 0.06);
   color: var(--primary);
 }
 
@@ -540,7 +540,7 @@ async function saveEdit(id: number) {
 
 .btn-delete:hover {
   opacity: 1 !important;
-  background: #fae8e3;
+  background: rgba(185, 80, 80, 0.08);
   color: var(--danger);
 }
 
@@ -551,16 +551,18 @@ async function saveEdit(id: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(43, 30, 21, 0.14);
+  background: rgba(21, 28, 25, 0.22);
+  backdrop-filter: blur(4px);
 }
 
 .confirm-dialog {
   width: min(420px, calc(100vw - 40px));
   padding: 24px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   color: var(--primary);
-  background: #fffdfa;
+  background: var(--bg-card);
   box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
 }
 
 .confirm-dialog h3 {
@@ -594,11 +596,11 @@ async function saveEdit(id: number) {
 .btn-cancel {
   color: var(--primary);
   border: 1px solid var(--border);
-  background: #fbf7f1;
+  background: var(--bg-card);
 }
 
 .btn-cancel:hover {
-  background: #f1e7dc;
+  background: #f8f8f4;
 }
 
 .btn-danger {

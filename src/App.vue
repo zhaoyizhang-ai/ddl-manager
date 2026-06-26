@@ -95,30 +95,30 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary: #2b241f;
-  --primary-light: #40342d;
-  --primary-dark: #1d1713;
-  --accent: #bc6a46;
-  --accent-soft: #f4e6da;
-  --success: #5b7c60;
-  --warning: #b16b39;
-  --danger: #b75950;
-  --bg: #f6f1e8;
-  --bg-panel: #fbf6ef;
-  --bg-card: #fffdfa;
-  --text: #2b241f;
-  --text-light: #6f655d;
-  --text-lighter: #9b8f84;
-  --border: rgba(76, 58, 44, 0.12);
-  --border-strong: rgba(76, 58, 44, 0.2);
+  --primary: #202322;
+  --primary-light: #343837;
+  --primary-dark: #121413;
+  --accent: #3f7f72;
+  --accent-soft: #e1f0eb;
+  --success: #4b7b58;
+  --warning: #b36b2c;
+  --danger: #b95050;
+  --bg: #f3f2ee;
+  --bg-panel: #eeece6;
+  --bg-card: #fffefa;
+  --text: #202322;
+  --text-light: #636a66;
+  --text-lighter: #929890;
+  --border: rgba(39, 45, 42, 0.11);
+  --border-strong: rgba(39, 45, 42, 0.2);
   --shadow: 0 0 0 rgba(0, 0, 0, 0);
-  --shadow-lg: 0 10px 24px rgba(72, 52, 35, 0.04);
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-xs: 10px;
+  --shadow-lg: 0 18px 50px rgba(28, 35, 32, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
   --transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -129,12 +129,13 @@ onBeforeUnmount(() => {
 }
 
 body {
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11' 1, 'ss01' 1;
 }
 
 button,
@@ -147,7 +148,7 @@ textarea {
 .app {
   display: flex;
   height: 100vh;
-  background: #f6f1e8;
+  background: var(--bg);
 }
 
 /* Scrollbar */
@@ -160,12 +161,12 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d5c7b8;
+  background: #c8ccc3;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #baa693;
+  background: #aeb5aa;
 }
 
 /* Animations */
